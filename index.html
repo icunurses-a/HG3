@@ -1,0 +1,2545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>🎓 Human Growth & Development — MCQ Exam</title>
+<style>
+/* ===== CSS VARIABLES / THEMES ===== */
+:root {
+  --bg: #f0f4ff;
+  --surface: #ffffff;
+  --surface2: #f8faff;
+  --primary: #5b6af8;
+  --primary-dark: #3a4ae0;
+  --secondary: #8b5cf6;
+  --accent: #06b6d4;
+  --success: #10b981;
+  --danger: #ef4444;
+  --warning: #f59e0b;
+  --text: #1e293b;
+  --text2: #64748b;
+  --border: #e2e8f0;
+  --shadow: 0 4px 24px rgba(91,106,248,0.10);
+  --radius: 16px;
+  --font-size: 1rem;
+  --timer-color: #5b6af8;
+}
+[data-theme="dark"] {
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --surface2: #263044;
+  --primary: #818cf8;
+  --primary-dark: #6366f1;
+  --secondary: #a78bfa;
+  --accent: #22d3ee;
+  --text: #f1f5f9;
+  --text2: #94a3b8;
+  --border: #334155;
+  --shadow: 0 4px 24px rgba(0,0,0,0.40);
+}
+[data-theme="nature"] {
+  --bg: #f0fdf4;
+  --surface: #ffffff;
+  --surface2: #f0fdf4;
+  --primary: #16a34a;
+  --primary-dark: #15803d;
+  --secondary: #84cc16;
+  --accent: #06b6d4;
+  --text: #14532d;
+  --text2: #4b7c5c;
+  --border: #bbf7d0;
+}
+[data-theme="ocean"] {
+  --bg: #e0f2fe;
+  --surface: #ffffff;
+  --surface2: #f0f9ff;
+  --primary: #0284c7;
+  --primary-dark: #0369a1;
+  --secondary: #0ea5e9;
+  --accent: #38bdf8;
+  --text: #0c4a6e;
+  --text2: #0369a1;
+  --border: #bae6fd;
+}
+[data-theme="sunset"] {
+  --bg: #fff7ed;
+  --surface: #ffffff;
+  --surface2: #fffbeb;
+  --primary: #ea580c;
+  --primary-dark: #c2410c;
+  --secondary: #f59e0b;
+  --accent: #fb7185;
+  --text: #431407;
+  --text2: #7c4010;
+  --border: #fed7aa;
+}
+[data-theme="galaxy"] {
+  --bg: #0d0d1a;
+  --surface: #13132b;
+  --surface2: #1a1a38;
+  --primary: #c084fc;
+  --primary-dark: #a855f7;
+  --secondary: #f0abfc;
+  --accent: #67e8f9;
+  --text: #f0e6ff;
+  --text2: #c4b5fd;
+  --border: #3b2167;
+  --shadow: 0 4px 32px rgba(192,132,252,0.15);
+}
+
+/* ===== FONT SIZES ===== */
+[data-size="small"] { --font-size: 0.85rem; }
+[data-size="big"] { --font-size: 1.15rem; }
+[data-size="extrabig"] { --font-size: 1.35rem; }
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: var(--font-size);
+  min-height: 100vh;
+  transition: background 0.3s, color 0.3s;
+}
+
+/* ===== HEADER ===== */
+.app-header {
+  background: var(--surface);
+  border-bottom: 2px solid var(--border);
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  box-shadow: var(--shadow);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.app-logo { font-size: 1.5rem; font-weight: 800; color: var(--primary); }
+.toolbar { display: flex; gap: 8px; flex-wrap: wrap; margin-left: auto; align-items: center; }
+.btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 7px 14px; border-radius: 10px; font-size: 0.82rem;
+  font-weight: 600; border: none; cursor: pointer;
+  transition: all 0.2s; white-space: nowrap;
+}
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); }
+.btn-secondary { background: var(--surface2); color: var(--text); border: 1px solid var(--border); }
+.btn-secondary:hover { background: var(--border); }
+.btn-danger { background: var(--danger); color: #fff; }
+.btn-success { background: var(--success); color: #fff; }
+.btn-warning { background: var(--warning); color: #fff; }
+.btn-icon { padding: 7px 10px; font-size: 1rem; }
+
+/* ===== LAYOUT ===== */
+.app-layout {
+  display: flex;
+  min-height: calc(100vh - 62px);
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar {
+  width: 280px;
+  min-width: 280px;
+  background: var(--surface);
+  border-right: 2px solid var(--border);
+  padding: 16px;
+  overflow-y: auto;
+  transition: width 0.3s, min-width 0.3s, padding 0.3s;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.sidebar.collapsed { width: 0; min-width: 0; padding: 0; overflow: hidden; }
+
+.sidebar-section { display: flex; flex-direction: column; gap: 8px; }
+.sidebar-title {
+  font-size: 0.72rem; font-weight: 800; text-transform: uppercase;
+  letter-spacing: 1.2px; color: var(--text2); padding: 4px 0;
+}
+.sidebar-btn {
+  display: flex; align-items: center; gap: 8px;
+  padding: 9px 12px; border-radius: 10px;
+  background: var(--surface2); border: 1px solid var(--border);
+  color: var(--text); font-size: 0.82rem; font-weight: 600;
+  cursor: pointer; transition: all 0.2s; text-align: left; width: 100%;
+}
+.sidebar-btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+.sidebar-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+select.sidebar-select {
+  width: 100%; padding: 8px 10px; border-radius: 10px;
+  background: var(--surface2); border: 1px solid var(--border);
+  color: var(--text); font-size: 0.82rem; font-weight: 600;
+  cursor: pointer;
+}
+
+.q-nav-grid {
+  display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px;
+}
+.q-nav-btn {
+  aspect-ratio: 1; border-radius: 7px; border: 1.5px solid var(--border);
+  background: var(--surface2); color: var(--text); font-size: 0.75rem;
+  font-weight: 700; cursor: pointer; transition: all 0.2s;
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+}
+.q-nav-btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+.q-nav-btn.answered { background: var(--success); color: #fff; border-color: var(--success); }
+.q-nav-btn.flagged { background: var(--warning); color: #fff; border-color: var(--warning); }
+.q-nav-btn.current { outline: 3px solid var(--primary); outline-offset: 2px; }
+.q-nav-btn.skipped { background: var(--text2); color: #fff; border-color: var(--text2); }
+
+.flag-dot {
+  position: absolute; top: 2px; right: 2px;
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--warning);
+}
+
+/* ===== MAIN CONTENT ===== */
+.main-content {
+  flex: 1;
+  padding: 24px;
+  max-width: 860px;
+  margin: 0 auto;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ===== SPLIT MODE ===== */
+.split-mode .main-content { max-width: none; }
+.split-mode .app-layout { }
+.split-panel {
+  display: none;
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px;
+  border-left: 2px solid var(--border);
+}
+.split-mode .split-panel { display: block; }
+
+/* ===== QUESTION CARD ===== */
+.question-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 28px;
+  box-shadow: var(--shadow);
+  border: 1.5px solid var(--border);
+  position: relative;
+  animation: slideIn 0.3s ease;
+}
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.q-meta {
+  display: flex; align-items: center; gap: 10px;
+  flex-wrap: wrap; margin-bottom: 18px;
+}
+.q-badge {
+  padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 700;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: #fff;
+}
+.q-category {
+  padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 600;
+  background: var(--surface2); color: var(--text2); border: 1px solid var(--border);
+}
+.q-lecture {
+  padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 600;
+  background: var(--accent); color: #fff;
+}
+.star-priority {
+  color: gold; font-size: 1.1rem; cursor: pointer;
+  transition: transform 0.2s;
+}
+.star-priority:hover { transform: scale(1.3); }
+.star-priority.starred { color: gold; text-shadow: 0 0 8px gold; }
+.star-priority.unstarred { color: var(--border); }
+
+.flag-btn-q {
+  margin-left: auto; background: none; border: 1.5px solid var(--border);
+  border-radius: 8px; padding: 4px 10px; cursor: pointer; font-size: 0.8rem;
+  color: var(--text2); transition: all 0.2s; display: flex; align-items: center; gap: 4px;
+}
+.flag-btn-q:hover, .flag-btn-q.flagged {
+  background: var(--warning); color: #fff; border-color: var(--warning);
+}
+
+.q-text {
+  font-size: calc(var(--font-size) * 1.05);
+  font-weight: 600;
+  line-height: 1.7;
+  color: var(--text);
+  margin-bottom: 22px;
+}
+.q-number-label {
+  color: var(--primary); font-weight: 800; margin-right: 8px;
+}
+
+.options-list { display: flex; flex-direction: column; gap: 10px; }
+.option-item {
+  display: flex; align-items: flex-start; gap: 14px;
+  padding: 14px 18px; border-radius: 12px;
+  border: 2px solid var(--border); background: var(--surface2);
+  cursor: pointer; transition: all 0.2s; user-select: none;
+}
+.option-item:hover:not(.disabled) {
+  border-color: var(--primary); background: rgba(91,106,248,0.06);
+  transform: translateX(4px);
+}
+.option-item.selected:not(.correct):not(.wrong) {
+  border-color: var(--primary); background: rgba(91,106,248,0.10);
+}
+.option-item.correct {
+  border-color: var(--success); background: rgba(16,185,129,0.10);
+  animation: correctPulse 0.5s ease;
+}
+.option-item.wrong {
+  border-color: var(--danger); background: rgba(239,68,68,0.08);
+  animation: wrongShake 0.4s ease;
+}
+.option-item.disabled { cursor: default; }
+
+@keyframes correctPulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+  100% { transform: scale(1); }
+}
+@keyframes wrongShake {
+  0%,100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+.option-letter {
+  min-width: 32px; height: 32px; border-radius: 8px;
+  background: var(--border); color: var(--text2);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800; font-size: 0.85rem; transition: all 0.2s;
+}
+.option-item.selected .option-letter { background: var(--primary); color: #fff; }
+.option-item.correct .option-letter { background: var(--success); color: #fff; }
+.option-item.wrong .option-letter { background: var(--danger); color: #fff; }
+
+.option-text { font-weight: 500; line-height: 1.5; flex: 1; }
+.option-icon { margin-left: auto; font-size: 1.2rem; }
+
+/* ===== HINT BOX ===== */
+.hint-box {
+  background: linear-gradient(135deg, rgba(6,182,212,0.1), rgba(91,106,248,0.1));
+  border: 1.5px dashed var(--accent);
+  border-radius: 12px;
+  padding: 14px 18px;
+  font-size: 0.88rem;
+  color: var(--text);
+  display: none;
+  margin-top: 14px;
+  animation: fadeIn 0.3s ease;
+}
+.hint-box.visible { display: block; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* ===== RATIONALE BOX ===== */
+.rationale-box {
+  background: linear-gradient(135deg, rgba(16,185,129,0.08), rgba(6,182,212,0.08));
+  border: 1.5px solid var(--success);
+  border-radius: 12px;
+  padding: 16px 20px;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  display: none;
+  margin-top: 14px;
+  animation: fadeIn 0.3s ease;
+}
+.rationale-box.visible { display: block; }
+.rationale-box .rationale-title {
+  font-weight: 800; color: var(--success); margin-bottom: 6px;
+  display: flex; align-items: center; gap: 6px;
+}
+.page-ref {
+  display: inline-block; margin-top: 6px;
+  padding: 2px 10px; border-radius: 20px;
+  background: var(--primary); color: #fff; font-size: 0.75rem; font-weight: 700;
+}
+
+/* ===== PROGRESS BAR ===== */
+.progress-section {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 18px 22px;
+  box-shadow: var(--shadow);
+  border: 1.5px solid var(--border);
+}
+.progress-stats {
+  display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 12px;
+}
+.progress-stat {
+  display: flex; flex-direction: column; align-items: center;
+  padding: 8px 16px; border-radius: 10px;
+  background: var(--surface2); border: 1px solid var(--border);
+  min-width: 70px;
+}
+.progress-stat .stat-val {
+  font-size: 1.4rem; font-weight: 800; color: var(--primary);
+}
+.progress-stat .stat-lbl {
+  font-size: 0.7rem; color: var(--text2); font-weight: 600; text-transform: uppercase;
+}
+.progress-bar-outer {
+  height: 10px; background: var(--border); border-radius: 20px; overflow: hidden;
+}
+.progress-bar-inner {
+  height: 100%; border-radius: 20px;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  transition: width 0.5s ease;
+}
+
+/* ===== TIMER ===== */
+.timer-display {
+  display: flex; align-items: center; gap: 8px;
+  padding: 8px 16px; border-radius: 12px;
+  background: var(--surface2); border: 1.5px solid var(--border);
+  font-size: 1.1rem; font-weight: 800; color: var(--timer-color);
+  font-variant-numeric: tabular-nums; min-width: 90px; justify-content: center;
+}
+.timer-display.warning { color: var(--danger); animation: timerPulse 1s infinite; --timer-color: var(--danger); }
+@keyframes timerPulse { 0%,100% { opacity: 1; } 50% { opacity: 0.5; } }
+
+/* ===== CONTROLS ===== */
+.q-controls {
+  display: flex; gap: 10px; flex-wrap: wrap; align-items: center;
+  margin-top: 18px;
+}
+
+/* ===== PANELS / MODALS ===== */
+.overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.5);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 200; padding: 20px;
+  animation: fadeIn 0.2s ease;
+}
+.overlay.hidden { display: none; }
+.panel {
+  background: var(--surface); border-radius: 20px;
+  padding: 32px; max-width: 700px; width: 100%;
+  max-height: 85vh; overflow-y: auto;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  position: relative;
+}
+.panel-close {
+  position: absolute; top: 16px; right: 16px;
+  background: var(--surface2); border: none; width: 36px; height: 36px;
+  border-radius: 50%; font-size: 1.2rem; cursor: pointer; color: var(--text);
+  display: flex; align-items: center; justify-content: center;
+}
+.panel-title {
+  font-size: 1.4rem; font-weight: 800; color: var(--primary);
+  margin-bottom: 20px; display: flex; align-items: center; gap: 10px;
+}
+
+/* ===== SETTINGS PANEL ===== */
+.settings-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+}
+@media (max-width: 600px) { .settings-grid { grid-template-columns: 1fr; } }
+.setting-group {
+  background: var(--surface2); border-radius: 12px;
+  padding: 14px; border: 1px solid var(--border);
+}
+.setting-label {
+  font-size: 0.78rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.8px; color: var(--text2); margin-bottom: 8px;
+}
+.theme-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+}
+.theme-btn {
+  padding: 8px; border-radius: 10px; border: 2px solid transparent;
+  cursor: pointer; font-size: 0.78rem; font-weight: 700;
+  transition: all 0.2s; text-align: center;
+}
+.theme-btn.active { border-color: var(--primary); }
+
+.toggle-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 8px 0; border-bottom: 1px solid var(--border);
+}
+.toggle-row:last-child { border-bottom: none; }
+.toggle {
+  position: relative; width: 44px; height: 24px;
+  background: var(--border); border-radius: 12px; cursor: pointer; transition: background 0.3s;
+}
+.toggle.on { background: var(--primary); }
+.toggle::after {
+  content: ''; position: absolute; top: 3px; left: 3px;
+  width: 18px; height: 18px; border-radius: 50%; background: #fff;
+  transition: left 0.3s; box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+.toggle.on::after { left: 23px; }
+
+/* ===== RESULTS SCREEN ===== */
+.results-screen { display: none; }
+.results-screen.visible {
+  display: flex; flex-direction: column; gap: 20px;
+}
+.score-circle {
+  width: 160px; height: 160px; border-radius: 50%;
+  border: 10px solid var(--primary);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  margin: 0 auto;
+  background: var(--surface);
+  box-shadow: 0 0 40px rgba(91,106,248,0.3);
+}
+.score-pct { font-size: 2.4rem; font-weight: 800; color: var(--primary); }
+.score-lbl { font-size: 0.82rem; color: var(--text2); font-weight: 600; }
+
+.results-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px;
+}
+.result-stat {
+  text-align: center; padding: 16px; border-radius: 14px;
+  background: var(--surface2); border: 1px solid var(--border);
+}
+.result-stat .val { font-size: 1.8rem; font-weight: 800; }
+.result-stat .lbl { font-size: 0.75rem; color: var(--text2); font-weight: 600; text-transform: uppercase; margin-top: 4px; }
+
+.review-list { display: flex; flex-direction: column; gap: 12px; }
+.review-item {
+  padding: 16px; border-radius: 12px; border: 1.5px solid var(--border);
+  background: var(--surface2); cursor: pointer; transition: all 0.2s;
+}
+.review-item:hover { border-color: var(--primary); }
+.review-item.correct-q { border-color: var(--success); background: rgba(16,185,129,0.06); }
+.review-item.wrong-q { border-color: var(--danger); background: rgba(239,68,68,0.06); }
+.review-item.unanswered-q { border-color: var(--warning); background: rgba(245,158,11,0.06); }
+
+/* ===== CELEBRATION ===== */
+.celebration-overlay {
+  position: fixed; inset: 0; pointer-events: none; z-index: 300;
+  display: flex; align-items: center; justify-content: center;
+}
+.celebration-overlay.hidden { display: none; }
+.confetti-container { position: absolute; inset: 0; overflow: hidden; }
+.confetti-piece {
+  position: absolute; width: 10px; height: 10px;
+  animation: confettiFall linear forwards;
+}
+@keyframes confettiFall {
+  0% { opacity: 1; transform: translateY(-20px) rotate(0deg); }
+  100% { opacity: 0; transform: translateY(100vh) rotate(720deg); }
+}
+.celebration-text {
+  font-size: 3rem; font-weight: 900; color: var(--primary);
+  text-shadow: 0 4px 20px rgba(0,0,0,0.2);
+  animation: celebPop 0.6s cubic-bezier(0.34,1.56,0.64,1) forwards;
+  text-align: center; z-index: 1;
+}
+@keyframes celebPop {
+  0% { opacity: 0; transform: scale(0.3) rotate(-10deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+/* ===== LANDING SCREEN ===== */
+.landing-screen {
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: center; min-height: 80vh; gap: 24px; text-align: center;
+  padding: 40px 20px;
+}
+.landing-title {
+  font-size: 2.5rem; font-weight: 900;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  line-height: 1.2;
+}
+.landing-subtitle { font-size: 1rem; color: var(--text2); max-width: 500px; }
+
+.lecture-cards {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px; max-width: 960px; width: 100%;
+}
+.lecture-card {
+  background: var(--surface); border-radius: 16px; padding: 22px;
+  border: 2px solid var(--border); cursor: pointer;
+  transition: all 0.2s; text-align: left;
+}
+.lecture-card:hover { border-color: var(--primary); transform: translateY(-4px); box-shadow: var(--shadow); }
+.lecture-card.selected { border-color: var(--primary); background: rgba(91,106,248,0.06); }
+.lecture-card .lc-emoji { font-size: 2rem; margin-bottom: 10px; }
+.lecture-card .lc-title { font-weight: 800; margin-bottom: 4px; }
+.lecture-card .lc-count { font-size: 0.78rem; color: var(--text2); }
+.lecture-card .lc-badge {
+  display: inline-block; margin-top: 8px;
+  padding: 2px 10px; border-radius: 20px; font-size: 0.72rem;
+  font-weight: 700; background: var(--primary); color: #fff;
+}
+
+.config-row {
+  display: flex; gap: 12px; align-items: center; flex-wrap: wrap;
+  justify-content: center;
+}
+.config-select {
+  padding: 10px 14px; border-radius: 12px; border: 1.5px solid var(--border);
+  background: var(--surface); color: var(--text); font-size: 0.9rem; font-weight: 600;
+  cursor: pointer;
+}
+.start-btn {
+  padding: 14px 40px; border-radius: 14px; font-size: 1.1rem; font-weight: 800;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: #fff; border: none; cursor: pointer;
+  transition: all 0.2s; box-shadow: 0 4px 20px rgba(91,106,248,0.3);
+}
+.start-btn:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(91,106,248,0.4); }
+
+/* ===== QUICK REVIEW ===== */
+.quick-review-panel { max-width: 900px; }
+.qr-table {
+  width: 100%; border-collapse: collapse; font-size: 0.82rem;
+}
+.qr-table th, .qr-table td {
+  padding: 10px 12px; border-bottom: 1px solid var(--border);
+  text-align: left; vertical-align: top;
+}
+.qr-table th { font-weight: 700; color: var(--text2); background: var(--surface2); }
+.qr-table tr:hover td { background: var(--surface2); }
+.qr-badge-correct { color: var(--success); font-weight: 700; }
+.qr-badge-wrong { color: var(--danger); font-weight: 700; }
+.qr-badge-skip { color: var(--text2); font-weight: 700; }
+
+/* ===== CELEBRATION STYLES ===== */
+.cel-emoji { font-size: 4rem; display: block; }
+.cel-msg { font-size: 1.6rem; font-weight: 900; color: var(--primary); margin-top: 8px; }
+.cel-sub { font-size: 1rem; color: var(--text2); margin-top: 4px; }
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .sidebar { display: none; }
+  .sidebar.mobile-open { display: flex; position: fixed; z-index: 150; height: calc(100vh - 62px); width: 260px; min-width: 260px; top: 62px; left: 0; }
+  .main-content { padding: 16px; }
+  .settings-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body data-theme="default" data-size="normal">
+
+<!-- CELEBRATION OVERLAY -->
+<div class="celebration-overlay hidden" id="celebOverlay">
+  <div class="confetti-container" id="confettiContainer"></div>
+  <div class="celebration-text" id="celebText"></div>
+</div>
+
+<!-- SETTINGS OVERLAY -->
+<div class="overlay hidden" id="settingsOverlay">
+  <div class="panel" style="max-width:640px">
+    <button class="panel-close" onclick="closePanel('settingsOverlay')">✕</button>
+    <div class="panel-title">⚙️ Settings & Customisation</div>
+    <div class="settings-grid">
+      <div class="setting-group" style="grid-column:1/-1">
+        <div class="setting-label">🎨 Theme</div>
+        <div class="theme-grid" id="themeGrid"></div>
+      </div>
+      <div class="setting-group">
+        <div class="setting-label">📏 Display Size</div>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-secondary" onclick="setSize('small')">Small</button>
+          <button class="btn btn-secondary" onclick="setSize('normal')">Normal</button>
+          <button class="btn btn-secondary" onclick="setSize('big')">Big</button>
+          <button class="btn btn-secondary" onclick="setSize('extrabig')">Extra Big</button>
+        </div>
+      </div>
+      <div class="setting-group">
+        <div class="setting-label">⏱ Timer Mode</div>
+        <select class="sidebar-select" id="timerModeSelect" onchange="setTimerMode(this.value)">
+          <option value="per_question">Per Question (60s)</option>
+          <option value="exam_total">Total Exam (90 min)</option>
+          <option value="no_timer">No Timer</option>
+        </select>
+      </div>
+      <div class="setting-group" style="grid-column:1/-1">
+        <div class="setting-label">🎉 Celebration Style</div>
+        <div id="celebStyleGrid" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+      </div>
+      <div class="setting-group" style="grid-column:1/-1">
+        <div class="setting-label">🔧 Options</div>
+        <div class="toggle-row">
+          <span>Show Hints</span>
+          <div class="toggle on" id="toggleHints" onclick="toggleSetting('hints')"></div>
+        </div>
+        <div class="toggle-row">
+          <span>Show Rationales</span>
+          <div class="toggle on" id="toggleRationales" onclick="toggleSetting('rationales')"></div>
+        </div>
+        <div class="toggle-row">
+          <span>Shuffle Questions</span>
+          <div class="toggle" id="toggleShuffleQ" onclick="toggleSetting('shuffleQ')"></div>
+        </div>
+        <div class="toggle-row">
+          <span>Shuffle Answers</span>
+          <div class="toggle" id="toggleShuffleA" onclick="toggleSetting('shuffleA')"></div>
+        </div>
+        <div class="toggle-row">
+          <span>Immediate Feedback</span>
+          <div class="toggle on" id="toggleImmediate" onclick="toggleSetting('immediate')"></div>
+        </div>
+        <div class="toggle-row">
+          <span>Comprehensive Mode (show all info)</span>
+          <div class="toggle" id="toggleComprehensive" onclick="toggleSetting('comprehensive')"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- QUICK REVIEW OVERLAY -->
+<div class="overlay hidden" id="quickReviewOverlay">
+  <div class="panel quick-review-panel">
+    <button class="panel-close" onclick="closePanel('quickReviewOverlay')">✕</button>
+    <div class="panel-title">📋 Quick Review</div>
+    <div id="quickReviewContent"></div>
+  </div>
+</div>
+
+<!-- END EXAM CONFIRM OVERLAY -->
+<div class="overlay hidden" id="endExamOverlay">
+  <div class="panel" style="max-width:420px;text-align:center">
+    <button class="panel-close" onclick="closePanel('endExamOverlay')">✕</button>
+    <div style="font-size:3rem">🏁</div>
+    <div class="panel-title" style="justify-content:center;margin-top:10px">End Exam?</div>
+    <p style="color:var(--text2);margin-bottom:20px">Are you sure you want to submit and see your results?</p>
+    <div id="endExamStats" style="margin-bottom:20px"></div>
+    <div style="display:flex;gap:10px;justify-content:center">
+      <button class="btn btn-danger" onclick="endExam()">Submit & See Results</button>
+      <button class="btn btn-secondary" onclick="closePanel('endExamOverlay')">Continue Exam</button>
+    </div>
+  </div>
+</div>
+
+<!-- APP HEADER -->
+<header class="app-header">
+  <div class="app-logo">🎓 HGD Exam</div>
+  <button class="btn btn-secondary btn-icon" id="sidebarToggleBtn" onclick="toggleSidebar()" title="Toggle Sidebar">☰</button>
+  <button class="btn btn-secondary btn-icon" onclick="toggleSplitMode()" id="splitBtn" title="Split Screen">⊟</button>
+  <div class="timer-display" id="timerDisplay">⏱ --:--</div>
+  <div class="toolbar">
+    <button class="btn btn-secondary btn-icon" onclick="openPanel('quickReviewOverlay')" title="Quick Review">📋</button>
+    <button class="btn btn-secondary btn-icon" onclick="openPanel('settingsOverlay')" title="Settings">⚙️</button>
+    <button class="btn btn-warning btn-icon" onclick="openPanel('endExamOverlay')" id="endExamBtn" title="End Exam" style="display:none">🏁 End</button>
+  </div>
+</header>
+
+<!-- MAIN APP LAYOUT -->
+<div class="app-layout" id="appLayout">
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <!-- Filter / Category -->
+    <div class="sidebar-section">
+      <div class="sidebar-title">📂 Filter by Lecture</div>
+      <select class="sidebar-select" id="lectureFilter" onchange="filterByLecture(this.value)">
+        <option value="all">All Lectures (100)</option>
+        <option value="L1">📚 L1 — Introduction (25)</option>
+        <option value="L2">📚 L2 — Theories (25)</option>
+        <option value="L3">📚 L3 — Prenatal (25)</option>
+        <option value="L4">📚 L4/5 — Infancy (25)</option>
+      </select>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-title">🏷 Filter by Category</div>
+      <select class="sidebar-select" id="categoryFilter" onchange="filterByCategory(this.value)">
+        <option value="all">All Categories</option>
+      </select>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-title">⭐ Special</div>
+      <button class="sidebar-btn" onclick="filterStarred()">⭐ Starred Only</button>
+      <button class="sidebar-btn" onclick="filterFlagged()">🚩 Flagged Only</button>
+      <button class="sidebar-btn" onclick="filterWrong()">❌ Wrong Only</button>
+      <button class="sidebar-btn" onclick="filterUnanswered()">⏭ Unanswered</button>
+      <button class="sidebar-btn" onclick="resetFilter()">🔄 Show All</button>
+    </div>
+    <!-- Question Navigation Grid -->
+    <div class="sidebar-section">
+      <div class="sidebar-title">📍 Navigate</div>
+      <div class="q-nav-grid" id="qNavGrid"></div>
+    </div>
+    <!-- Legend -->
+    <div class="sidebar-section">
+      <div class="sidebar-title">Legend</div>
+      <div style="font-size:0.75rem;display:flex;flex-direction:column;gap:4px">
+        <span><span style="background:var(--success);color:#fff;padding:2px 6px;border-radius:4px">✓</span> Answered</span>
+        <span><span style="background:var(--warning);color:#fff;padding:2px 6px;border-radius:4px">🚩</span> Flagged</span>
+        <span><span style="background:var(--text2);color:#fff;padding:2px 6px;border-radius:4px">⏭</span> Skipped</span>
+        <span><span style="background:var(--border);color:var(--text);padding:2px 6px;border-radius:4px">○</span> Unanswered</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT AREA -->
+  <main class="main-content" id="mainContent">
+    <!-- LANDING SCREEN -->
+    <div class="landing-screen" id="landingScreen">
+      <div class="landing-title">🎓 Human Growth & Development<br>MCQ Exam Center</div>
+      <div class="landing-subtitle">100 carefully crafted questions from 4 lectures. Choose your settings and begin!</div>
+      <div class="lecture-cards" id="lectureCards">
+        <div class="lecture-card selected" data-lec="all" onclick="selectLectureLanding(this,'all')">
+          <div class="lc-emoji">📚</div>
+          <div class="lc-title">All Lectures</div>
+          <div class="lc-count">100 questions</div>
+          <div class="lc-badge">Full Exam</div>
+        </div>
+        <div class="lecture-card" data-lec="L1" onclick="selectLectureLanding(this,'L1')">
+          <div class="lc-emoji">🌱</div>
+          <div class="lc-title">L1 — Introduction</div>
+          <div class="lc-count">25 questions</div>
+          <div class="lc-badge">Lifespan Overview</div>
+        </div>
+        <div class="lecture-card" data-lec="L2" onclick="selectLectureLanding(this,'L2')">
+          <div class="lc-emoji">🧠</div>
+          <div class="lc-title">L2 — Theories</div>
+          <div class="lc-count">25 questions</div>
+          <div class="lc-badge">Developmental Theories</div>
+        </div>
+        <div class="lecture-card" data-lec="L3" onclick="selectLectureLanding(this,'L3')">
+          <div class="lc-emoji">🤰</div>
+          <div class="lc-title">L3 — Prenatal</div>
+          <div class="lc-count">25 questions</div>
+          <div class="lc-badge">Prenatal & Birth</div>
+        </div>
+        <div class="lecture-card" data-lec="L4" onclick="selectLectureLanding(this,'L4')">
+          <div class="lc-emoji">👶</div>
+          <div class="lc-title">L4/5 — Infancy</div>
+          <div class="lc-count">25 questions</div>
+          <div class="lc-badge">Infancy & Toddlerhood</div>
+        </div>
+      </div>
+      <div class="config-row">
+        <div>
+          <label style="font-weight:700;font-size:0.85rem;margin-right:6px">❓ Questions:</label>
+          <select class="config-select" id="qCountSelect">
+            <option value="10">10 Questions</option>
+            <option value="20">20 Questions</option>
+            <option value="30">30 Questions</option>
+            <option value="100" selected>All 100 Questions</option>
+          </select>
+        </div>
+        <div>
+          <label style="font-weight:700;font-size:0.85rem;margin-right:6px">⚙️ Mode:</label>
+          <select class="config-select" id="modeSelect">
+            <option value="easy">Easy (hints + immediate)</option>
+            <option value="comprehensive">Comprehensive (full analysis)</option>
+            <option value="exam">Exam Mode (no hints)</option>
+          </select>
+        </div>
+      </div>
+      <button class="start-btn" onclick="startExam()">🚀 Start Exam</button>
+    </div>
+
+    <!-- EXAM SCREEN -->
+    <div id="examScreen" style="display:none;flex-direction:column;gap:20px">
+      <!-- Progress -->
+      <div class="progress-section">
+        <div class="progress-stats">
+          <div class="progress-stat">
+            <span class="stat-val" id="statCurrent">1</span>
+            <span class="stat-lbl">Question</span>
+          </div>
+          <div class="progress-stat">
+            <span class="stat-val" id="statTotal">100</span>
+            <span class="stat-lbl">Total</span>
+          </div>
+          <div class="progress-stat" style="--primary:var(--success)">
+            <span class="stat-val" id="statCorrect" style="color:var(--success)">0</span>
+            <span class="stat-lbl">Correct</span>
+          </div>
+          <div class="progress-stat" style="--primary:var(--danger)">
+            <span class="stat-val" id="statWrong" style="color:var(--danger)">0</span>
+            <span class="stat-lbl">Wrong</span>
+          </div>
+          <div class="progress-stat" style="--primary:var(--text2)">
+            <span class="stat-val" id="statSkipped" style="color:var(--text2)">0</span>
+            <span class="stat-lbl">Skipped</span>
+          </div>
+        </div>
+        <div class="progress-bar-outer">
+          <div class="progress-bar-inner" id="progressBar" style="width:0%"></div>
+        </div>
+      </div>
+
+      <!-- Question Card -->
+      <div class="question-card" id="questionCard">
+        <div class="q-meta">
+          <span class="q-badge" id="qBadge">Q 1/100</span>
+          <span class="q-category" id="qCategory">Category</span>
+          <span class="q-lecture" id="qLecture">L1</span>
+          <span class="star-priority unstarred" id="starBtn" onclick="toggleStar()" title="Star this question">★</span>
+          <button class="flag-btn-q" id="flagBtnQ" onclick="toggleFlag()">🚩 Flag</button>
+        </div>
+        <div class="q-text" id="qText"></div>
+        <div class="options-list" id="optionsList"></div>
+
+        <div class="hint-box" id="hintBox">
+          <strong>💡 Hint:</strong> <span id="hintText"></span>
+        </div>
+        <div class="rationale-box" id="rationaleBox">
+          <div class="rationale-title">✅ Rationale</div>
+          <div id="rationaleText"></div>
+          <span class="page-ref" id="pageRefSpan"></span>
+        </div>
+
+        <div class="q-controls">
+          <button class="btn btn-secondary" id="hintBtnCtrl" onclick="showHint()">💡 Hint</button>
+          <button class="btn btn-secondary" onclick="skipQuestion()">⏭ Skip</button>
+          <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()" style="display:none">Next →</button>
+          <button class="btn btn-secondary" onclick="prevQuestion()">← Prev</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- RESULTS SCREEN -->
+    <div class="results-screen" id="resultsScreen">
+      <div style="text-align:center;padding:10px 0">
+        <div id="resultCelebEmoji" style="font-size:4rem"></div>
+        <div id="resultCelebMsg" style="font-size:1.4rem;font-weight:800;color:var(--primary);margin:8px 0"></div>
+      </div>
+      <div class="score-circle" id="scoreCircle">
+        <div class="score-pct" id="scorePct">0%</div>
+        <div class="score-lbl">Score</div>
+      </div>
+      <div class="results-grid" id="resultsGrid"></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
+        <button class="btn btn-primary" onclick="showReview()">📋 Review Answers</button>
+        <button class="btn btn-success" onclick="restartExam()">🔄 Restart</button>
+        <button class="btn btn-secondary" onclick="goToLanding()">🏠 Home</button>
+      </div>
+      <div id="reviewSection" style="display:none">
+        <div class="panel-title" style="margin-top:10px">📝 Answer Review</div>
+        <div class="review-list" id="reviewList"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- SPLIT PANEL -->
+  <div class="split-panel" id="splitPanel">
+    <div style="font-weight:800;font-size:1.1rem;color:var(--primary);margin-bottom:16px">📊 Study Notes</div>
+    <div id="splitContent" style="font-size:0.9rem;line-height:1.8;color:var(--text2)">
+      Select a question to see study notes here.<br><br>
+      This panel shows related lecture content for the current question.
+    </div>
+  </div>
+</div>
+
+<script>
+// ===================================================
+// DATA: 100 MCQs from 4 Lectures
+// ===================================================
+const ALL_QUESTIONS = [
+// ---- L1: Introduction to Human Growth & Development (Q1-Q25) ----
+{id:1,lecture:"L1",category:"Introduction",page:"L1",
+ text:"What is the primary focus of Developmental Psychology (Lifespan Development)?",
+ options:["A) Study of animal behavior from birth to death","B) Scientific study of ways people change and stay the same from conception to death","C) Study of only childhood development","D) Study of cognitive processes exclusively"],
+ correct:"B",
+ hint:"Think about the full lifespan — from conception all the way to death.",
+ rationale:"Developmental Psychology, also known as Human Development or Lifespan Development, is the scientific study of ways in which people change, as well as stay the same, from conception to death.",
+ starred:false,flagged:false,answered:false,skipped:false,userAnswer:null},
+
+{id:2,lecture:"L1",category:"Lifespan Perspective",page:"L1",
+ text:"Which principle of the lifespan perspective states that no single age period dominates or characterizes human development?",
+ options:["A) Development is Multidimensional","B) Development is Multidisciplinary","C) Development is Lifelong","D) Development is Characterized by Plasticity"],
+ correct:"C",
+ hint:"This principle says change occurs across the entire lifespan, not concentrated at one age.",
+ rationale:"Development is Lifelong means no single age period is more crucial, characterizes, or dominates human development; change is apparent across the lifespan.",
+ starred:false,flagged:false,answered:false,skipped:false,userAnswer:null},
+
+{id:3,lecture:"L1",category:"Lifespan Perspective",page:"L1",
+ text:"'Humans may show gains in some areas of development while showing losses in other areas' refers to which principle?",
+ options:["A) Development is Multicontextual","B) Development is Multidirectional","C) Development is Multidimensional","D) Development is Lifelong"],
+ correct:"B",
+ hint:"Direction implies gains AND losses — not a single pathway.",
+ rationale:"Development is Multidirectional — humans change in many directions, showing gains in some areas while showing losses in others.",
+ starred:false,flagged:false,answered:false,skipped:false,userAnswer:null},
+
+{id:4,lecture:"L1",category:"Lifespan Perspective",page:"L1",
+ text:"The three general domains of human development are:",
+ options:["A) Physical, Cognitive, and Psychosocial","B) Biological, Social, and Emotional","C) Motor, Sensory, and Mental","D) Genetic, Environmental, and Cultural"],
+ correct:"A",
+ hint:"Remember the 3 domains discussed in lecture — one deals with the body, one with mind, one with relationships.",
+ rationale:"Development is Multidimensional — humans change across three domains: physical (height, weight, nervous system), cognitive (intelligence, memory, language), and psychosocial (emotion, relationships).",
+ starred:false,flagged:false,answered:false,skipped:false,userAnswer:null},
+
+{id:5,lecture:"L1",category:"Lifespan Perspective",page:"L1",
+ text:"Plasticity in development refers to:",
+ options:["A) The ability to memorize large amounts of information","B) Our ability to change and the malleability of our characteristics","C) The rigid fixed nature of developmental stages","D) The physical growth of the brain"],
+ correct:"B",
+ hint:"Plastic = flexible. Think about the brain recovering from injury.",
+ rationale:"Plasticity is our ability to change and the fact that many characteristics are malleable (flexible), illustrated by the brain's ability to learn from experience and recover from injury.",
+ starred:false,flagged:false,answered:false,skipped:false,userAnswer:null},
+
+{id:6,lecture:"L1",category:"Lifespan Perspective",page:"L1",
+ text:"Which contextual influence refers to a group of people born at roughly the same time period who share similar experiences?",
+ options:["A) Non-normative life influences","B) Normative age-graded influences","C) Normative history-graded influences (Cohort)","D) Socioeconomic status influences"],
+ correct:"C",
+ hint:"This involves the historical time period of birth and the concept of a 'cohort'.",
+ rationale:"Normative history-graded influences — a cohort is a group of people born at roughly the same period in a particular society who travel through life experiencing similar circumstances.",
+ starred:false,flagged:false,answered:false,skipped:false,userAnswer:null},
+
+{id:7,lecture:"L1",category:"Lifespan Perspective",page:"L1",
+ text:"A child losing a parent at a young age is an example of which contextual influence?",
+ options:["A) Normative age-graded influence","B) Normative history-graded influence","C) Non-normative life influence","D) Socioeconomic influence"],
+ correct:"C",
+ hint:"This event is NOT typical for the age group — it's unique.",
+ rationale:"Non-normative life influences are unique experiences that may shape development despite sharing an age and history with peers — such as a child losing a parent early.",
+ starred:false,flagged:false,answered:false,skipped:false,userAnswer:null},
+
+{id:8,lecture:"L1",category:"Lifespan Perspective",page:"L1",
+ text:"The belief that our own culture's practices are the right ones, which inhibits understanding of other cultures, is called:",
+ options:["A) Cultural relativity","B) Ethnocentrism","C) Sociocentrism","D) Cultural bias"],
+ correct:"B",
+ hint:"'Ethno' = people/culture, 'centrism' = centered on.",
+ rationale:"Ethnocentrism is when we believe our own culture's practices and expectations are the right ones; it inhibits understanding of cultural practices from other societies.",
+ starred:false,flagged:false,answered:false,skipped:false,userAnswer:null},
+
+{id:9,lecture:"L1",category:"Conceptions of Age",page:"L1",
+ text:"The number of years since birth is the definition of which type of age?",
+ options:["A) Biological Age","B) Psychological Age","C) Social Age","D) Chronological Age"],
+ correct:"D",
+ hint:"This is the most straightforward measure — simply count the years.",
+ rationale:"Chronological Age is defined as the number of years since birth.",
+ starred:false,flagged:false,answered:false,skipped:false,userAnswer:null},
+
+{id:10,lecture:"L1",category:"Conceptions of Age",page:"L1",
+ text:"A 20-year-old individual who has the mental capacity of an 8-year-old is an example of:",
+ options:["A) Low Chronological Age","B) Advanced Social Age","C) Low Psychological Age","D) Low Biological Age"],
+ correct:"C",
+ hint:"Psychological age compares cognitive/adaptive capacity to others of the same chronological age.",
+ rationale:"Psychological Age reflects our psychologically adaptive capacity compared to others of our chronological age — someone cognitively impaired may have a lower psychological age.",
+ starred:false,flagged:false,answered:false,skipped:false,userAnswer:null},
+
+{id:11,lecture:"L1",category:"Conceptions of Age",page:"L1",
+ text:"Social age is BEST defined as:",
+ options:["A) How quickly the body is aging","B) The number of social media followers one has","C) Age based on social norms and cultural expectations for our age group","D) Age determined by IQ scores"],
+ correct:"C",
+ hint:"Think social milestones like graduating, getting married, or retiring.",
+ rationale:"Social Age is based on the social norms of our culture and the expectations our culture has for people of our age group.",
+ starred:false,flagged:false,answered:false,skipped:false,userAnswer:null},
+
+{id:12,lecture:"L1",category:"Periods of Development",page:"L1",
+ text:"Which period of development is primarily concerned with nutrition, teratogens, and labor and delivery?",
+ options:["A) Infancy and Toddlerhood","B) Prenatal Period","C) Early Childhood","D) Middle Adulthood"],
+ correct:"B",
+ hint:"This period occurs before birth.",
+ rationale:"The Prenatal Period is when conception occurs, major body structures form, and the health of the mother is of primary concern — including nutrition, teratogens, and labor.",
+ starred:false,flagged:false,answered:false,skipped:false,userAnswer:null},
+
+{id:13,lecture:"L1",category:"Periods of Development",page:"L1",
+ text:"The period from 2 to 6 years is called:",
+ options:["A) Infancy and Toddlerhood","B) Middle and Late Childhood","C) Early Childhood (Preschool Years)","D) Adolescence"],
+ correct:"C",
+ hint:"This comes after toddlerhood, before formal schooling begins.",
+ rationale:"Early Childhood (Preschool Years) consists of ages 2-6, when children learn language, gain a sense of self, and begin understanding the physical world.",
+ starred:false,flagged:false,answered:false,skipped:false,userAnswer:null},
+
+{id:14,lecture:"L1",category:"Periods of Development",page:"L1",
+ text:"Which period is characterized by a growth spurt, sexual maturation (puberty), and a sense of invincibility?",
+ options:["A) Early Adulthood","B) Emerging Adulthood","C) Adolescence","D) Middle and Late Childhood"],
+ correct:"C",
+ hint:"This period involves dramatic physical change and risk-taking behavior.",
+ rationale:"Adolescence is marked by dramatic physical change (growth spurt, puberty), cognitive change toward abstract thinking, and a sense of invincibility that increases risk of accidents and STIs.",
+ starred:false,flagged:false,answered:false,skipped:false,userAnswer:null},
+
+{id:15,lecture:"L1",category:"Periods of Development",page:"L1",
+ text:"Emerging adulthood is BEST described as:",
+ options:["A) The forties through mid-sixties","B) A transitional period between adolescence and full adulthood","C) The period when intimate relationships and family formation begin","D) Ages 65 and older"],
+ correct:"B",
+ hint:"'Emerging' suggests transition — not quite an adult yet.",
+ rationale:"Emerging adulthood is a transitional time between the end of adolescence and before individuals acquire all the benchmarks of adulthood, marked by identity exploration.",
+ starred:false,flagged:false,answered:false,skipped:false,userAnswer:null},
+
+{id:16,lecture:"L1",category:"Periods of Development",page:"L1",
+ text:"The 'young-old' in late adulthood are defined as those aged:",
+ options:["A) 55–64 years","B) 65–84 years","C) 75–84 years","D) 85 years and older"],
+ correct:"B",
+ hint:"Late adulthood is subdivided — young-old starts at age 65.",
+ rationale:"Late adulthood is subdivided: young-old (65–84 years) who are relatively healthy and active, and oldest-old (85+ years).",
+ starred:false,flagged:false,answered:false,skipped:false,userAnswer:null},
+
+{id:17,lecture:"L1",category:"Lifespan Perspective",page:"L1",
+ text:"Which of the following factors does NOT determine the rate at which the body ages (biological age)?",
+ options:["A) Level of physical activity","B) Sleeping habits","C) Number of siblings","D) Genetic history of ancestors"],
+ correct:"C",
+ hint:"Biological aging is influenced by lifestyle and genetics, not family size.",
+ rationale:"Factors determining biological age rate include nutrition, physical activity, sleeping habits, smoking, alcohol, mental stress, and genetics — number of siblings is not a factor.",
+ starred:false,flagged:false,answered:false,skipped:false,userAnswer:null},
+
+{id:18,lecture:"L1",category:"Introduction",page:"L1",
+ text:"The lifespan refers to:",
+ options:["A) The average age of death in a population","B) The length of time a species can exist under most optimal conditions","C) The predicted years a person born in a particular time can expect to live","D) The number of years from puberty to old age"],
+ correct:"B",
+ hint:"This is about the MAXIMUM possible, under OPTIMAL conditions.",
+ rationale:"Lifespan (Longevity) refers to the length of time a species can exist under the most optimal conditions — e.g., grey wolf up to 20 years in captivity.",
+ starred:false,flagged:false,answered:false,skipped:false,userAnswer:null},
+
+{id:19,lecture:"L1",category:"Introduction",page:"L1",
+ text:"What is the longest recorded human lifespan?",
+ options:["A) 108 years","B) 115 years","C) 122 years, 5 months","D) 130 years"],
+ correct:"C",
+ hint:"Jean Calment holds this record.",
+ rationale:"Jean Calment died in 1994 at the age of 122 years, 5 months, and 14 days — the longest recorded human lifespan.",
+ starred:false,flagged:false,answered:false,skipped:false,userAnswer:null},
+
+{id:20,lecture:"L1",category:"Lifespan Perspective",page:"L1",
+ text:"Poverty is associated with all of the following EXCEPT:",
+ options:["A) Higher infant mortality rates","B) Greater iron deficiencies","C) Longer life expectancy","D) Poorer prenatal care"],
+ correct:"C",
+ hint:"Poverty is linked to negative health outcomes, not improved longevity.",
+ rationale:"Poverty is associated with poorer health and LOWER life expectancy due to poor diet, less healthcare, greater stress, dangerous occupations, higher infant mortality, poor prenatal care, and iron deficiencies.",
+ starred:false,flagged:false,answered:false,skipped:false,userAnswer:null},
+
+{id:21,lecture:"L1",category:"Introduction",page:"L1",
+ text:"Which domain of development includes changes in intelligence, perception, problem-solving, memory, and language?",
+ options:["A) Physical domain","B) Psychosocial domain","C) Cognitive domain","D) Biological domain"],
+ correct:"C",
+ hint:"This domain encompasses mental processes.",
+ rationale:"The cognitive domain encompasses changes in intelligence, wisdom, perception, problem-solving, memory, and language.",
+ starred:false,flagged:false,answered:false,skipped:false,userAnswer:null},
+
+{id:22,lecture:"L1",category:"Lifespan Perspective",page:"L1",
+ text:"Development requires theories and knowledge from many academic disciplines. This is because development is:",
+ options:["A) Multidirectional","B) Multidisciplinary","C) Multicontextual","D) Multidimensional"],
+ correct:"B",
+ hint:"Multiple disciplines = multiple fields of study working together.",
+ rationale:"Development is Multidisciplinary — human development is such a vast topic that it requires theories, research methods, and knowledge from many academic disciplines.",
+ starred:false,flagged:false,answered:false,skipped:false,userAnswer:null},
+
+{id:23,lecture:"L1",category:"Periods of Development",page:"L1",
+ text:"Middle adulthood spans which age range?",
+ options:["A) 20s–30s","B) 40s–mid-60s","C) Late 50s–70s","D) 65 years and older"],
+ correct:"B",
+ hint:"This is when aging becomes noticeable and many are at peak productivity.",
+ rationale:"Middle adulthood spans the forties through mid-sixties — a period when aging becomes more noticeable and many are at peak productivity in love and work.",
+ starred:false,flagged:false,answered:false,skipped:false,userAnswer:null},
+
+{id:24,lecture:"L1",category:"Lifespan Perspective",page:"L1",
+ text:"An appreciation for cultural differences and understanding cultural practices from within that culture is called:",
+ options:["A) Ethnocentrism","B) Cultural relativity","C) Social comparison","D) Cultural assimilation"],
+ correct:"B",
+ hint:"The opposite of ethnocentrism — this is respectful understanding.",
+ rationale:"Cultural relativity is an appreciation for cultural differences and the understanding that cultural practices are best understood from the standpoint of that particular culture.",
+ starred:false,flagged:false,answered:false,skipped:false,userAnswer:null},
+
+{id:25,lecture:"L1",category:"Lifespan Perspective",page:"L1",
+ text:"Socioeconomic status (SES) is based on which combination of factors?",
+ options:["A) Age, gender, and race","B) Education, income, and occupation","C) Health, intelligence, and geography","D) Family size, religion, and culture"],
+ correct:"B",
+ hint:"Think about how we measure social class in society.",
+ rationale:"Socioeconomic status (SES) identifies families based on shared levels of education, income, and occupation.",
+ starred:false,flagged:false,answered:false,skipped:false,userAnswer:null},
+
+// ---- L2: Developmental Theories (Q26-Q50) ----
+{id:26,lecture:"L2",category:"Introduction to Theories",page:"L2",
+ text:"A theory is BEST described as:",
+ options:["A) A proven scientific fact","B) An organized, coherent set of ideas offering an explanation for observations","C) A hypothesis that has not been tested","D) A collection of data points without interpretation"],
+ correct:"B",
+ hint:"Theories explain and organize observations — they are coherent frameworks.",
+ rationale:"A theory is an organized, coherent set of ideas that offers an explanation for something we observe or experience.",
+ starred:false,flagged:false,answered:false,skipped:false,userAnswer:null},
+
+{id:27,lecture:"L2",category:"Historical Theories",page:"L2",
+ text:"Preformationism held that:",
+ options:["A) Children are blank slates shaped entirely by environment","B) A tiny, fully formed human exists in the sperm or egg and grows in size until birth","C) Development is activated by genes in fixed sequences","D) Children learn through observation and conditioning"],
+ correct:"B",
+ hint:"This early theory believed the human was 'pre-formed' before birth.",
+ rationale:"Preformationism was the belief that a tiny, fully formed human is implanted in the sperm or egg at conception and then grows in size until birth.",
+ starred:false,flagged:false,answered:false,skipped:false,userAnswer:null},
+
+{id:28,lecture:"L2",category:"Historical Theories",page:"L2",
+ text:"John Locke (1632–1704) believed that:",
+ options:["A) Children are born with all sensory capabilities predefined","B) Biological maturation is more important than environment","C) The child's mind is entirely shaped by environment","D) Development unfolds in fixed genetic sequences"],
+ correct:"C",
+ hint:"Locke used the metaphor of the 'blank slate' — environment writes upon it.",
+ rationale:"John Locke believed that a child's mind is entirely shaped by environment, emphasizing that environment is especially powerful in early life when the mind is most pliable.",
+ starred:false,flagged:false,answered:false,skipped:false,userAnswer:null},
+
+{id:29,lecture:"L2",category:"Historical Theories",page:"L2",
+ text:"Jean-Jacques Rousseau (1712–1778) is considered the 'father of developmental psychology' because he:",
+ options:["A) Developed the theory of psychoanalysis","B) Emphasized biological maturation and inner timetable","C) Introduced the concept of operant conditioning","D) Proposed the four stages of cognitive development"],
+ correct:"B",
+ hint:"Rousseau believed children should develop according to their own biological timetable.",
+ rationale:"Rousseau believed children should develop according to their own ways and an inner biological timetable — this focus on biological maturation led to him being called the father of developmental psychology.",
+ starred:false,flagged:false,answered:false,skipped:false,userAnswer:null},
+
+{id:30,lecture:"L2",category:"Historical Theories",page:"L2",
+ text:"Arnold Gesell (1880–1961) called the process of development being activated by genes:",
+ options:["A) Accommodation","B) Conditioning","C) Maturation","D) Assimilation"],
+ correct:"C",
+ hint:"Think 'maturing' — growing according to a genetic plan.",
+ rationale:"Arnold Gesell believed that development was activated by genes, and he called this process maturation — development unfolded in fixed sequences.",
+ starred:false,flagged:false,answered:false,skipped:false,userAnswer:null},
+
+{id:31,lecture:"L2",category:"Freud",page:"L2",
+ text:"Sigmund Freud emphasized that:",
+ options:["A) Cognitive development occurs in four stages","B) Early childhood experiences shape personality and behavior long-term","C) Children learn through social observation","D) Brain maturation determines all aspects of development"],
+ correct:"B",
+ hint:"Freud believed personality forms in the first few years of life.",
+ rationale:"Freud emphasized the importance of early childhood experiences in shaping personality and behavior, assuming personality formed during the first few years of life.",
+ starred:false,flagged:false,answered:false,skipped:false,userAnswer:null},
+
+{id:32,lecture:"L2",category:"Erikson",page:"L2",
+ text:"In Erikson's psychosocial theory, each period of life has a unique:",
+ options:["A) Cognitive stage","B) Psychosocial crisis or challenge","C) Reflex pattern","D) Motor milestone"],
+ correct:"B",
+ hint:"Erikson used the word 'crisis' to describe each stage's challenge.",
+ rationale:"Erikson proposed that each period of life has a unique challenge or crisis (psychosocial crisis) that the person must face and resolve successfully.",
+ starred:false,flagged:false,answered:false,skipped:false,userAnswer:null},
+
+{id:33,lecture:"L2",category:"Erikson",page:"L2",
+ text:"According to Erikson, if a person does NOT resolve a stage successfully:",
+ options:["A) They will automatically resolve it at the next stage","B) It has no effect on later development","C) It may hinder their ability to deal with later stages","D) They will regress to an earlier stage permanently"],
+ correct:"C",
+ hint:"Unresolved crises carry forward — they affect future stages.",
+ rationale:"If a person does not resolve a stage successfully, it may hinder their ability to deal with later psychosocial stages.",
+ starred:false,flagged:false,answered:false,skipped:false,userAnswer:null},
+
+{id:34,lecture:"L2",category:"Behaviorism",page:"L2",
+ text:"B.F. Skinner's Learning Theory (Behaviorism) is based on:",
+ options:["A) Studying internal mental processes","B) Studying behavior using stimulus, response, and reinforcement","C) Observing children's natural play","D) Analyzing genetic influences on behavior"],
+ correct:"B",
+ hint:"Skinner used pigeons and reinforcement — he focused on observable behavior only.",
+ rationale:"Behaviorism is based on objectively studying behavior; Skinner used stimulus, response, and reinforcements/rewards to explain learning.",
+ starred:false,flagged:false,answered:false,skipped:false,userAnswer:null},
+
+{id:35,lecture:"L2",category:"Social Learning",page:"L2",
+ text:"Albert Bandura's Social Learning Theory emphasizes:",
+ options:["A) Reinforcement schedules for behavior modification","B) Learning through watching others and reciprocal determinism","C) Fixed cognitive stages from birth to adulthood","D) The ecological context of development"],
+ correct:"B",
+ hint:"Bandura's famous 'Bobo Doll' experiment showed learning by watching.",
+ rationale:"Social Learning Theory (Bandura, 1977) says many actions are learned through watching others; reciprocal determinism means we influence the environment and vice versa.",
+ starred:false,flagged:false,answered:false,skipped:false,userAnswer:null},
+
+{id:36,lecture:"L2",category:"Social Learning",page:"L2",
+ text:"'Reciprocal determinism' in Bandura's theory means:",
+ options:["A) Behavior is determined solely by genetics","B) Development is fixed by early childhood experiences","C) We influence the environment and the environment influences us","D) Learning only occurs through direct reinforcement"],
+ correct:"C",
+ hint:"Reciprocal = two-way. Both person and environment influence each other.",
+ rationale:"Reciprocal determinism is the concept that there is interplay between our personality and the way we interpret events — we influence the environment and vice versa.",
+ starred:false,flagged:false,answered:false,skipped:false,userAnswer:null},
+
+{id:37,lecture:"L2",category:"Cognitive Theory",page:"L2",
+ text:"Jean Piaget believed that children's intellectual development:",
+ options:["A) Is entirely shaped by reinforcement and punishment","B) Changes over time through maturation rather than training","C) Is primarily determined by social interaction","D) Follows no particular sequence"],
+ correct:"B",
+ hint:"Piaget emphasized maturation — children naturally develop through stages.",
+ rationale:"Piaget believed children's intellectual skills change over time and that maturation, rather than training, brings about that change — children of different ages interpret the world differently.",
+ starred:false,flagged:false,answered:false,skipped:false,userAnswer:null},
+
+{id:38,lecture:"L2",category:"Cognitive Theory",page:"L2",
+ text:"What is the CORRECT order of Piaget's four stages of cognitive development?",
+ options:["A) Preoperational → Sensorimotor → Concrete Operational → Formal Operational","B) Sensorimotor → Preoperational → Concrete Operational → Formal Operational","C) Formal Operational → Concrete Operational → Preoperational → Sensorimotor","D) Sensorimotor → Concrete Operational → Preoperational → Formal Operational"],
+ correct:"B",
+ hint:"Start with senses and movement (infancy) and end with abstract thinking (adolescence).",
+ rationale:"Piaget's four stages in order: (1) Sensorimotor, (2) Preoperational, (3) Concrete Operational, (4) Formal Operational.",
+ starred:false,flagged:false,answered:false,skipped:false,userAnswer:null},
+
+{id:39,lecture:"L2",category:"Cognitive Theory",page:"L2",
+ text:"Vygotsky's Sociocultural Theory emphasizes:",
+ options:["A) Fixed biological stages of cognitive development","B) Reinforcement and punishment in shaping behavior","C) The importance of culture and interaction in cognitive development","D) Information processing as continuous improvement"],
+ correct:"C",
+ hint:"Vygotsky = culture + social interaction. He believed guidance from others enhances potential.",
+ rationale:"Vygotsky emphasized the importance of culture and interaction in the development of cognitive abilities; a person's potential abilities can be realized with proper guidance from others.",
+ starred:false,flagged:false,answered:false,skipped:false,userAnswer:null},
+
+{id:40,lecture:"L2",category:"Cognitive Theory",page:"L2",
+ text:"The Information Processing approach to cognitive development assumes that:",
+ options:["A) Cognitive development occurs in discrete stages","B) Humans gradually improve processing skills — development is continuous","C) All cognitive abilities are present at birth","D) Learning occurs only through classical conditioning"],
+ correct:"B",
+ hint:"Information processing views development as gradual improvement, not stages.",
+ rationale:"Information Processing assumes that humans gradually improve in their processing skills — cognitive development is continuous rather than stage-like.",
+ starred:false,flagged:false,answered:false,skipped:false,userAnswer:null},
+
+{id:41,lecture:"L2",category:"Ecological Theory",page:"L2",
+ text:"Bronfenbrenner's Ecological Systems Theory identifies the MOST immediate environment (individual's direct setting and close contacts) as the:",
+ options:["A) Exosystem","B) Mesosystem","C) Microsystem","D) Macrosystem"],
+ correct:"C",
+ hint:"'Micro' = smallest, closest — direct contacts like parents and siblings.",
+ rationale:"The Microsystem includes the individual's setting and those who have direct, significant contact with the person, such as parents or siblings.",
+ starred:false,flagged:false,answered:false,skipped:false,userAnswer:null},
+
+{id:42,lecture:"L2",category:"Ecological Theory",page:"L2",
+ text:"In Bronfenbrenner's model, the Macrosystem includes:",
+ options:["A) The individual's immediate family and friends","B) School and religious organizations","C) Community values and economy","D) Cultural elements, global economic conditions, war, and societal philosophies"],
+ correct:"D",
+ hint:"'Macro' = largest scale — think cultural and global forces.",
+ rationale:"The Macrosystem includes cultural elements such as global economic conditions, war, technological trends, values, philosophies, and a society's responses to the global community.",
+ starred:false,flagged:false,answered:false,skipped:false,userAnswer:null},
+
+{id:43,lecture:"L2",category:"Ecological Theory",page:"L2",
+ text:"The Chronosystem in Bronfenbrenner's theory refers to:",
+ options:["A) The individual's time management skills","B) The historical context in which experiences occur (generational time periods)","C) The biological clock of aging","D) The sequence of Piagetian stages"],
+ correct:"B",
+ hint:"'Chrono' = time. This layer is about historical periods like baby boomers and millennials.",
+ rationale:"The Chronosystem is the historical context in which experiences occur — relating to different generational time periods such as baby boomers and millennials.",
+ starred:false,flagged:false,answered:false,skipped:false,userAnswer:null},
+
+{id:44,lecture:"L2",category:"Ecological Theory",page:"L2",
+ text:"The Mesosystem in Bronfenbrenner's model includes:",
+ options:["A) Direct family members and close friends","B) Larger organizational structures such as school and religion","C) Cultural and global economic conditions","D) The historical timeline of development"],
+ correct:"B",
+ hint:"'Meso' = middle level — organized structures like schools.",
+ rationale:"The Mesosystem includes the larger organizational structures such as school, the family unit, or religion.",
+ starred:false,flagged:false,answered:false,skipped:false,userAnswer:null},
+
+{id:45,lecture:"L2",category:"Ecological Theory",page:"L2",
+ text:"Which system in Bronfenbrenner's model includes 'the larger contexts of community, its values, history, and economy'?",
+ options:["A) Microsystem","B) Mesosystem","C) Exosystem","D) Macrosystem"],
+ correct:"C",
+ hint:"'Exo' = outside — this is the broader community context.",
+ rationale:"The Exosystem includes the larger contexts of community, such as a community's values, history, and economy.",
+ starred:false,flagged:false,answered:false,skipped:false,userAnswer:null},
+
+{id:46,lecture:"L2",category:"Historical Theories",page:"L2",
+ text:"Which historical theorist focused on behavioral conditioning and the environment's role in shaping development?",
+ options:["A) Freud","B) Gesell","C) Skinner","D) Rousseau"],
+ correct:"C",
+ hint:"This theorist trained pigeons using rewards and reinforcement.",
+ rationale:"B.F. Skinner used ideas of stimulus, response, and reinforcements to explain learning and development, emphasizing environment's importance.",
+ starred:false,flagged:false,answered:false,skipped:false,userAnswer:null},
+
+{id:47,lecture:"L2",category:"Cognitive Theory",page:"L2",
+ text:"According to Vygotsky, a person's potential abilities that can be realized with proper guidance refers to:",
+ options:["A) Schema","B) Zone of Proximal Development","C) Assimilation","D) Formal Operational Thinking"],
+ correct:"B",
+ hint:"The 'ZPD' is the gap between what a learner can do alone vs. with help.",
+ rationale:"Vygotsky believed that a person has not only a set of abilities but also a set of potential abilities that can be realized if given the proper guidance from others — this is the Zone of Proximal Development.",
+ starred:false,flagged:false,answered:false,skipped:false,userAnswer:null},
+
+{id:48,lecture:"L2",category:"Introduction to Theories",page:"L2",
+ text:"Developmental theories present systematic ways of thinking about how humans grow from:",
+ options:["A) Birth to age 18","B) Babies to adolescents only","C) Babies to adolescents to adults to elderly people","D) Toddlerhood to adulthood"],
+ correct:"C",
+ hint:"They cover the FULL lifespan — from babyhood all the way to old age.",
+ rationale:"Developmental theories present systematic ways of thinking about how human beings grow from babies to adolescents to adults to elderly people and the changes they undergo.",
+ starred:false,flagged:false,answered:false,skipped:false,userAnswer:null},
+
+{id:49,lecture:"L2",category:"Historical Theories",page:"L2",
+ text:"In Preformationism, what role did the environment play in development?",
+ options:["A) The primary driver of development","B) A secondary influence alongside genetics","C) No role at all","D) The most important factor after birth"],
+ correct:"C",
+ hint:"Pre-formed = already complete. Environment had ZERO role.",
+ rationale:"In Preformationism, the environment played no role in determining development — the child was believed to already possess all capabilities at birth on a predetermined schedule.",
+ starred:false,flagged:false,answered:false,skipped:false,userAnswer:null},
+
+{id:50,lecture:"L2",category:"Freud",page:"L2",
+ text:"Freud assumed that parental interactions with children have:",
+ options:["A) No lasting impact beyond childhood","B) Only physical effects","C) A long-lasting impact on children's emotional states","D) Effects only if the child is genetically predisposed"],
+ correct:"C",
+ hint:"Freud believed early caregiving leaves permanent emotional marks.",
+ rationale:"Freud assumed that the ways in which parents or other caregivers interacted with children had a long-lasting impact on children's emotional states.",
+ starred:false,flagged:false,answered:false,skipped:false,userAnswer:null},
+
+// ---- L3: Prenatal Development & Birth (Q51-Q75) ----
+{id:51,lecture:"L3",category:"Prenatal Development",page:"p.45",
+ text:"The three periods of prenatal development in correct order are:",
+ options:["A) Embryonic → Fetal → Germinal","B) Fetal → Germinal → Embryonic","C) Germinal → Embryonic → Fetal","D) Germinal → Fetal → Embryonic"],
+ correct:"C",
+ hint:"Start with the fertilized egg, then the embryo, then the fetus.",
+ rationale:"Prenatal development is divided into three periods: (1) Germinal Period, (2) Embryonic Period, (3) Fetal Period.",
+ starred:false,flagged:false,answered:false,skipped:false,userAnswer:null},
+
+{id:52,lecture:"L3",category:"Germinal Period",page:"p.45",
+ text:"The Germinal Period lasts approximately:",
+ options:["A) 28 days","B) 3 weeks","C) About 14 days","D) 8 weeks"],
+ correct:"C",
+ hint:"This is the shortest prenatal period — from conception to implantation.",
+ rationale:"The Germinal Period lasts about 14 days, from conception to implantation of the fertilized egg in the lining of the uterus.",
+ starred:false,flagged:false,answered:false,skipped:false,userAnswer:null},
+
+{id:53,lecture:"L3",category:"Germinal Period",page:"p.45",
+ text:"A zygote is formed when:",
+ options:["A) The blastocyst implants in the uterine wall","B) The sperm head unites with the nucleus of the egg forming a new cell","C) Cell division produces more than 100 cells","D) The embryo develops its first heartbeat"],
+ correct:"B",
+ hint:"Zygote = fertilized egg. It forms when sperm meets egg.",
+ rationale:"A zygote is formed when a single sperm's head (containing genetic information) unites with the nucleus of the egg, creating a new cell with combined genetic information from both parents.",
+ starred:false,flagged:false,answered:false,skipped:false,userAnswer:null},
+
+{id:54,lecture:"L3",category:"Germinal Period",page:"p.45",
+ text:"After 5 days of cell division, the zygote becomes a structure of approximately 100 cells called a:",
+ options:["A) Embryo","B) Fetus","C) Blastocyst","D) Trophoblast"],
+ correct:"C",
+ hint:"This ball of cells forms before implantation.",
+ rationale:"After 5 days of mitosis (cell division), the zygote becomes a blastocyst of approximately 100 cells.",
+ starred:false,flagged:false,answered:false,skipped:false,userAnswer:null},
+
+{id:55,lecture:"L3",category:"Germinal Period",page:"p.45",
+ text:"The inner cells of the blastocyst (embryonic disk) will become the:",
+ options:["A) Placenta","B) Umbilical cord","C) Embryo","D) Amniotic sac"],
+ correct:"C",
+ hint:"Inner cells = the developing organism itself.",
+ rationale:"The blastocyst has two parts: inner cells (embryonic disk) that become the embryo, and outer cells (trophoblast) that become the support system nourishing the developing organism.",
+ starred:false,flagged:false,answered:false,skipped:false,userAnswer:null},
+
+{id:56,lecture:"L3",category:"Embryonic Period",page:"p.46",
+ text:"The Embryonic Period begins at week 3 and ends at:",
+ options:["A) Week 6","B) Week 8","C) Week 12","D) Week 14"],
+ correct:"B",
+ hint:"The embryonic period lasts until the end of the 8th week.",
+ rationale:"The Embryonic Period starts at week 3 (when blastocyst is implanted and called embryo) and by week 8, the neural tube differentiates into forebrain, midbrain, and hindbrain.",
+ starred:false,flagged:false,answered:false,skipped:false,userAnswer:null},
+
+{id:57,lecture:"L3",category:"Embryonic Period",page:"p.46",
+ text:"Cephalocaudal development means growth proceeds:",
+ options:["A) From the midline outward","B) From the feet to the head","C) From the head downward (head to tail)","D) From the extremities to the core"],
+ correct:"C",
+ hint:"'Cephalo' = head, 'caudal' = tail. Head develops first.",
+ rationale:"Cephalocaudal development means growth occurs from head to tail (downward direction), with the head developing before the lower body.",
+ starred:false,flagged:false,answered:false,skipped:false,userAnswer:null},
+
+{id:58,lecture:"L3",category:"Embryonic Period",page:"p.46",
+ text:"At 8 weeks, the embryo is approximately:",
+ options:["A) 3 inches, 28 grams","B) 1 inch, 8 grams","C) 2 inches, 50 grams","D) 0.5 inches, 2 grams"],
+ correct:"B",
+ hint:"The embryo is tiny at 8 weeks — about 1 inch.",
+ rationale:"At 8 weeks, the embryo is approximately 1 inch long and weighs about 8 grams, and can move and respond to touch.",
+ starred:false,flagged:false,answered:false,skipped:false,userAnswer:null},
+
+{id:59,lecture:"L3",category:"Fetal Period",page:"p.47",
+ text:"The age of viability (when a fetus can potentially survive outside the uterus) is approximately:",
+ options:["A) 16 weeks","B) 20 weeks","C) 24 weeks","D) 30 weeks"],
+ correct:"C",
+ hint:"Neurons are mostly developed and the fetus can feel pain around this week.",
+ rationale:"Age of viability is approximately 24 weeks — neurons are mostly developed, glial cells are growing, and the fetus can feel pain.",
+ starred:false,flagged:false,answered:false,skipped:false,userAnswer:null},
+
+{id:60,lecture:"L3",category:"Fetal Period",page:"p.47",
+ text:"By 37 weeks gestation:",
+ options:["A) The fetus weighs about 10 pounds","B) All organ systems are sufficiently developed for survival outside the uterus","C) The fetus first develops external genitalia","D) Neurogenesis is just beginning"],
+ correct:"B",
+ hint:"37 weeks is considered full-term — organs are ready.",
+ rationale:"By 37 weeks, all organ systems are sufficiently developed for survival outside the uterus.",
+ starred:false,flagged:false,answered:false,skipped:false,userAnswer:null},
+
+{id:61,lecture:"L3",category:"Brain Development",page:"p.48",
+ text:"Most of the 85 billion neurons are generated and migrated by:",
+ options:["A) Birth","B) 3 months gestation","C) Midgestation (approximately 20 weeks)","D) Age 2 years"],
+ correct:"C",
+ hint:"Neurogenesis is mostly complete by the midpoint of pregnancy.",
+ rationale:"Most of the 85 billion neurons are generated and migrated by midgestation; neurogenesis is mostly complete after 5 months (except in the hippocampus).",
+ starred:false,flagged:false,answered:false,skipped:false,userAnswer:null},
+
+{id:62,lecture:"L3",category:"Brain Development",page:"p.48",
+ text:"Myelin is described as:",
+ options:["A) A type of neurotransmitter","B) A fatty white substance covering axons that aids neural transmission insulation and efficiency","C) The cell bodies of neurons","D) A hormone produced during prenatal development"],
+ correct:"B",
+ hint:"Myelin wraps around axons like insulation on electrical wires.",
+ rationale:"Myelin is a fatty substance that covers axons, appearing white in color; it aids in both the insulation and efficiency of neural transmission, making up the white matter.",
+ starred:false,flagged:false,answered:false,skipped:false,userAnswer:null},
+
+{id:63,lecture:"L3",category:"Teratogens",page:"p.55",
+ text:"A teratogen is defined as:",
+ options:["A) A genetic mutation passed from parent to child","B) An environmental factor that can cause birth defects","C) A beneficial prenatal supplement","D) A hormone that regulates fetal growth"],
+ correct:"B",
+ hint:"Think 'tera' = monster/defect in Greek. Environmental causes of birth defects.",
+ rationale:"Teratogens are environmental factors that can cause birth defects, including maternal diseases, pollutants, drugs, and alcohol.",
+ starred:false,flagged:false,answered:false,skipped:false,userAnswer:null},
+
+{id:64,lecture:"L3",category:"Teratogens",page:"p.55",
+ text:"Which factor determines that MALES are more vulnerable to teratogens than females?",
+ options:["A) Timing of exposure","B) Amount of exposure","C) Genetics (being male or female)","D) Number of teratogens"],
+ correct:"C",
+ hint:"Biological sex affects teratogen susceptibility.",
+ rationale:"One factor determining teratogen damage is being male or female — males are more vulnerable than females to teratogenic effects.",
+ starred:false,flagged:false,answered:false,skipped:false,userAnswer:null},
+
+{id:65,lecture:"L3",category:"Teratogens",page:"p.56",
+ text:"The most severe form of Fetal Alcohol Spectrum Disorders (FASD) is:",
+ options:["A) Fetal Alcohol Effect (FAE)","B) Neonatal Alcohol Syndrome","C) Fetal Alcohol Syndrome (FAS)","D) Alcohol-Related Neurodevelopmental Disorder"],
+ correct:"C",
+ hint:"FAS = the most severe end of the spectrum.",
+ rationale:"The most severe form of FASD is Fetal Alcohol Syndrome (FAS), characterized by physical features (flattened nose, small eye holes, small head) and cognitive problems.",
+ starred:false,flagged:false,answered:false,skipped:false,userAnswer:null},
+
+{id:66,lecture:"L3",category:"Teratogens",page:"p.56",
+ text:"Tobacco exposure during pregnancy is associated with all of the following EXCEPT:",
+ options:["A) Low birth weight","B) Preterm birth","C) Enhanced lung development","D) SIDS (Sudden Infant Death Syndrome)"],
+ correct:"C",
+ hint:"Tobacco HARMS lung development — it does not enhance it.",
+ rationale:"Tobacco exposure risks include low birth weight, preterm birth, SIDS, birth defects, and learning disabilities — NOT enhanced lung development.",
+ starred:false,flagged:false,answered:false,skipped:false,userAnswer:null},
+
+{id:67,lecture:"L3",category:"Teratogens",page:"p.57",
+ text:"The tiny parasite toxoplasma gondii causes:",
+ options:["A) Rubella","B) Toxoplasmosis","C) Syphilis","D) Fetal Alcohol Syndrome"],
+ correct:"B",
+ hint:"'Toxoplasma gondii' → 'toxoplasmosis'.",
+ rationale:"The tiny parasite toxoplasma gondii causes toxoplasmosis, which can lead to premature birth, stillbirth, and birth defects to the eyes and brain.",
+ starred:false,flagged:false,answered:false,skipped:false,userAnswer:null},
+
+{id:68,lecture:"L3",category:"Birth Assessment",page:"p.60",
+ text:"The Apgar assessment is conducted at:",
+ options:["A) 24 hours and 48 hours after birth","B) 1 minute and 5 minutes after birth","C) Immediately at birth and at 1 week","D) Only 5 minutes after birth"],
+ correct:"B",
+ hint:"Apgar is done VERY quickly after birth — first at 1 minute, then again.",
+ rationale:"The Apgar Assessment is conducted 1 minute and 5 minutes after birth as a quick assessment of the newborn's overall condition.",
+ starred:false,flagged:false,answered:false,skipped:false,userAnswer:null},
+
+{id:69,lecture:"L3",category:"Birth Assessment",page:"p.60",
+ text:"The five measures assessed by the Apgar score include all EXCEPT:",
+ options:["A) Heart rate","B) Birth weight","C) Muscle tone","D) Reflex response"],
+ correct:"B",
+ hint:"Apgar checks function and responsiveness, not weight.",
+ rationale:"The five Apgar measures are: Heart rate, Respiration, Muscle tone, Reflex response (Babinski reflex), and Color — NOT birth weight.",
+ starred:false,flagged:false,answered:false,skipped:false,userAnswer:null},
+
+{id:70,lecture:"L3",category:"Birth Assessment",page:"p.60",
+ text:"An Apgar score of 5 or less indicates:",
+ options:["A) A perfectly healthy newborn","B) A cause for concern requiring attention","C) A need for immediate surgery","D) Normal findings in preterm infants only"],
+ correct:"B",
+ hint:"Lower Apgar scores = more concern about the newborn's condition.",
+ rationale:"An Apgar score of 5 or less is a cause for concern; the second Apgar (at 5 minutes) should show improvement with a higher score.",
+ starred:false,flagged:false,answered:false,skipped:false,userAnswer:null},
+
+{id:71,lecture:"L3",category:"Newborn Problems",page:"p.61",
+ text:"Low birth weight is defined as less than:",
+ options:["A) 4 pounds (1800 grams)","B) 5 pounds 8 ounces (2500 grams)","C) 6 pounds (2700 grams)","D) 3 pounds (1350 grams)"],
+ correct:"B",
+ hint:"The threshold is 2500 grams or 5 lbs 8 oz.",
+ rationale:"Low birth weight is defined as less than 5 pounds 8 ounces (2500 grams).",
+ starred:false,flagged:false,answered:false,skipped:false,userAnswer:null},
+
+{id:72,lecture:"L3",category:"Newborn Problems",page:"p.61",
+ text:"Very low birth weight (2 pounds or less) increases the risk of:",
+ options:["A) ADHD","B) Cerebral palsy","C) Autism spectrum disorder","D) Type 1 diabetes"],
+ correct:"B",
+ hint:"Very low birth weight is associated with this neurological condition.",
+ rationale:"Very low birth weight (2 pounds or less) increases the risk of cerebral palsy.",
+ starred:false,flagged:false,answered:false,skipped:false,userAnswer:null},
+
+{id:73,lecture:"L3",category:"Newborn Problems",page:"p.61",
+ text:"Preterm birth is defined as birth before:",
+ options:["A) 32 weeks gestation","B) 34 weeks gestation","C) 37 weeks gestation","D) 40 weeks gestation"],
+ correct:"C",
+ hint:"Full-term is 37+ weeks. Before that = preterm.",
+ rationale:"Preterm birth is defined as birth before 37 weeks gestation.",
+ starred:false,flagged:false,answered:false,skipped:false,userAnswer:null},
+
+{id:74,lecture:"L3",category:"Newborn Problems",page:"p.61",
+ text:"Anoxia is defined as:",
+ options:["A) Excess oxygen to the brain","B) Temporary lack of oxygen to the brain","C) Low blood sugar in the newborn","D) Infection of the birth canal"],
+ correct:"B",
+ hint:"'An-' = without, '-oxia' = oxygen.",
+ rationale:"Anoxia is a temporary lack of oxygen to the brain, which may occur due to difficulty during delivery and can result in brain damage or death.",
+ starred:false,flagged:false,answered:false,skipped:false,userAnswer:null},
+
+{id:75,lecture:"L3",category:"Newborn Problems",page:"p.61",
+ text:"Small-for-date infants are described as:",
+ options:["A) Always preterm infants","B) Always born at 40 weeks","C) Infants with birth weight below expectation for gestational age","D) Infants weighing less than 3 pounds"],
+ correct:"C",
+ hint:"They may be full-term but still weigh less than expected for their gestational age.",
+ rationale:"Small-for-date infants have birth weight below expectation for gestational age — they may be full term or preterm but weigh less than 90% of babies of the same gestational age.",
+ starred:false,flagged:false,answered:false,skipped:false,userAnswer:null},
+
+// ---- L4/5: Infancy & Toddlerhood (Q76-Q100) ----
+{id:76,lecture:"L4",category:"Infancy Period",page:"p.73",
+ text:"The Neonatal Period is defined as:",
+ options:["A) Birth to 6 months","B) First four weeks of life","C) Birth to 1 year","D) 1 to 3 months of life"],
+ correct:"B",
+ hint:"'Neonate' = newborn. This is the very first weeks.",
+ rationale:"The Neonatal Period is the first four weeks of life.",
+ starred:false,flagged:false,answered:false,skipped:false,userAnswer:null},
+
+{id:77,lecture:"L4",category:"Physical Development",page:"p.73",
+ text:"The average birth weight of a newborn is approximately:",
+ options:["A) 5 pounds (2.3 kg)","B) 9 pounds (4 kg)","C) 7.5 pounds (3.4 kg)","D) 6 pounds (2.7 kg)"],
+ correct:"C",
+ hint:"The average is between 2.2 and 4.4 kg.",
+ rationale:"The average newborn weighs about 7.5 pounds (3.4 kg), with a range between 2.2 and 4.4 kg.",
+ starred:false,flagged:false,answered:false,skipped:false,userAnswer:null},
+
+{id:78,lecture:"L4",category:"Physical Development",page:"p.73",
+ text:"By what age does an infant typically TRIPLE its birth weight?",
+ options:["A) 4 months","B) 6 months","C) 1 year","D) 18 months"],
+ correct:"C",
+ hint:"Double at 4 months, triple at 1 year, quadruple at 2 years.",
+ rationale:"By 4 months an infant doubles in weight, by 1 year has tripled birth weight, and by 2 years has quadrupled birth weight.",
+ starred:false,flagged:false,answered:false,skipped:false,userAnswer:null},
+
+{id:79,lecture:"L4",category:"Physical Development",page:"p.75",
+ text:"At birth, the brain weighs approximately:",
+ options:["A) 500 grams","B) 250 grams","C) 750 grams","D) 1000 grams"],
+ correct:"B",
+ hint:"The newborn brain is roughly one-third of adult brain size.",
+ rationale:"At birth the brain is about 250 grams; by one year it is already 750 grams. The newborn brain is approximately 33% of adult size.",
+ starred:false,flagged:false,answered:false,skipped:false,userAnswer:null},
+
+{id:80,lecture:"L4",category:"Physical Development",page:"p.75",
+ text:"Which brain lobe is responsible for thinking, planning, memory, and judgment?",
+ options:["A) Parietal lobe","B) Temporal lobe","C) Occipital lobe","D) Frontal lobe"],
+ correct:"D",
+ hint:"Located behind the forehead — controls higher-order functions.",
+ rationale:"The Frontal lobe is located behind the forehead and is responsible primarily for thinking, planning, memory, and judgment.",
+ starred:false,flagged:false,answered:false,skipped:false,userAnswer:null},
+
+{id:81,lecture:"L4",category:"Physical Development",page:"p.75",
+ text:"The LEAST developed part of the brain at birth is the:",
+ options:["A) Occipital lobe","B) Temporal lobe","C) Prefrontal cortex","D) Parietal lobe"],
+ correct:"C",
+ hint:"This area behind the forehead controls emotions and judgment — takes years to fully mature.",
+ rationale:"The prefrontal cortex, located behind the forehead, is the least developed at birth. As it matures, the child becomes increasingly able to regulate emotions, plan, and strategize.",
+ starred:false,flagged:false,answered:false,skipped:false,userAnswer:null},
+
+{id:82,lecture:"L4",category:"Physical Development",page:"p.76",
+ text:"A newborn typically sleeps approximately how many hours per 24-hour period?",
+ options:["A) 8–10 hours","B) 12–14 hours","C) 16.5 hours","D) 20–22 hours"],
+ correct:"C",
+ hint:"Newborns sleep A LOT — most of the day.",
+ rationale:"A newborn typically sleeps approximately 16.5 hours per 24-hour period, usually polyphasic (across several sleep periods).",
+ starred:false,flagged:false,answered:false,skipped:false,userAnswer:null},
+
+{id:83,lecture:"L4",category:"Physical Development",page:"p.79",
+ text:"Reflexes in infants are defined as:",
+ options:["A) Learned voluntary movements","B) Involuntary movements in response to stimulation","C) Deliberate actions for communication","D) Motor skills developed through practice"],
+ correct:"B",
+ hint:"Reflexes are automatic — not controlled by will.",
+ rationale:"Reflexes are involuntary movements in response to stimulation; some like sucking and rooting are important for feeding.",
+ starred:false,flagged:false,answered:false,skipped:false,userAnswer:null},
+
+{id:84,lecture:"L4",category:"Motor Skills",page:"p.80",
+ text:"Motor development in infants follows which two principles?",
+ options:["A) Proximodistal and Chronological","B) Cephalocaudal and Proximodistal","C) Lateral and Medial","D) Superficial and Deep"],
+ correct:"B",
+ hint:"Head to tail AND center outward.",
+ rationale:"Motor development occurs according to the Cephalocaudal principle (head to tail) and Proximodistal principle (from midline outward).",
+ starred:false,flagged:false,answered:false,skipped:false,userAnswer:null},
+
+{id:85,lecture:"L4",category:"Motor Skills",page:"p.80",
+ text:"The correct sequence of gross motor development in infants is:",
+ options:["A) Walking → Sitting → Crawling → Head control","B) Head control → Sitting with assistance → Sitting alone → Crawling → Walking","C) Crawling → Sitting → Head control → Walking","D) Sitting alone → Head control → Crawling → Walking"],
+ correct:"B",
+ hint:"It starts from the top (head control) and progresses downward.",
+ rationale:"Motor development sequence: hold up head → sit with assistance → sit unassisted → crawl → pull up → cruise → unassisted walking.",
+ starred:false,flagged:false,answered:false,skipped:false,userAnswer:null},
+
+{id:86,lecture:"L4",category:"Motor Skills",page:"p.80",
+ text:"Fine motor skills focus on:",
+ options:["A) Large muscle groups and larger movements like running","B) Muscles in fingers, toes, and eyes enabling coordination of small actions","C) Balance and gross movements","D) Reflexive actions of the newborn"],
+ correct:"B",
+ hint:"'Fine' = delicate, small movements — fingers and toes.",
+ rationale:"Fine motor skills focus on the muscles in our fingers, toes, and eyes, enabling coordination of small actions such as grasping a toy.",
+ starred:false,flagged:false,answered:false,skipped:false,userAnswer:null},
+
+{id:87,lecture:"L4",category:"Sensory Capacities",page:"p.81",
+ text:"At birth, how far can a newborn typically see clearly?",
+ options:["A) Up to 20 feet","B) 3 to 5 feet","C) 8 to 10 inches","D) 2 to 3 feet"],
+ correct:"C",
+ hint:"Vision is the LEAST developed sense at birth — very limited range.",
+ rationale:"Newborns typically cannot see further than 8 to 10 inches away from their faces. Vision is one of the most poorly developed senses at birth.",
+ starred:false,flagged:false,answered:false,skipped:false,userAnswer:null},
+
+{id:88,lecture:"L4",category:"Sensory Capacities",page:"p.81",
+ text:"By what age can babies see the full spectrum of colors?",
+ options:["A) 1 month","B) 3 months","C) 5 months","D) 8 months"],
+ correct:"C",
+ hint:"Color vision develops gradually — full spectrum by month 5.",
+ rationale:"Most studies report that babies can see the full spectrum of colors by 5 months of age.",
+ starred:false,flagged:false,answered:false,skipped:false,userAnswer:null},
+
+{id:89,lecture:"L4",category:"Sensory Capacities",page:"p.82",
+ text:"Newborns prefer whose voice over other females' voices?",
+ options:["A) Father's voice","B) Mother's voice","C) A stranger's voice","D) No preference is shown at birth"],
+ correct:"B",
+ hint:"They've been hearing this voice in the womb for months.",
+ rationale:"Newborns prefer their mother's voices over another female's, and can distinguish between familiar and non-familiar voices.",
+ starred:false,flagged:false,answered:false,skipped:false,userAnswer:null},
+
+{id:90,lecture:"L4",category:"Nutrition",page:"p.84",
+ text:"Colostrum is BEST described as:",
+ options:["A) The formula supplement given to preterm infants","B) The first breast milk produced during pregnancy and just after birth, very rich in nutrients and antibodies","C) A synthetic substitute for breast milk","D) The breast milk produced after the first month"],
+ correct:"B",
+ hint:"Called 'liquid gold' — the first milk with high nutrient and antibody content.",
+ rationale:"Colostrum is the first breast milk produced during pregnancy and just after birth, described as 'liquid gold' — very rich in nutrients and antibodies.",
+ starred:false,flagged:false,answered:false,skipped:false,userAnswer:null},
+
+{id:91,lecture:"L4",category:"Nutrition",page:"p.85",
+ text:"Honey and corn syrup should be AVOIDED in children under 12 months because:",
+ options:["A) They are high in sugar causing obesity","B) They often contain botulism spores that can lead to death in infants","C) They interfere with iron absorption","D) They cause dental cavities"],
+ correct:"B",
+ hint:"Botulism = deadly bacterial toxin. Infant gut cannot handle these spores.",
+ rationale:"Honey and corn syrup often contain botulism spores (poisoning). In children under 12 months, this can lead to death.",
+ starred:false,flagged:false,answered:false,skipped:false,userAnswer:null},
+
+{id:92,lecture:"L4",category:"Cognitive Development",page:"p.87",
+ text:"In Piaget's terms, calling all four-legged animals 'doggie' is an example of:",
+ options:["A) Accommodation","B) Assimilation","C) Object permanence","D) Conservation"],
+ correct:"B",
+ hint:"Fitting new info into an EXISTING schema — not changing the schema.",
+ rationale:"Assimilation is fitting new information into an existing schema — calling all four-legged animals 'doggie' fits them into the existing 'dog' schema.",
+ starred:false,flagged:false,answered:false,skipped:false,userAnswer:null},
+
+{id:93,lecture:"L4",category:"Cognitive Development",page:"p.87",
+ text:"Accommodation occurs when a child:",
+ options:["A) Fits new information into an existing schema","B) Expands their knowledge framework to accommodate a new situation","C) Ignores information that doesn't fit their current understanding","D) Memorizes factual information"],
+ correct:"B",
+ hint:"The schema CHANGES to accommodate the new information.",
+ rationale:"Accommodation is expanding the framework of knowledge to accommodate the new situation — e.g., recognizing that a horse is different from a zebra, creating separate schemas.",
+ starred:false,flagged:false,answered:false,skipped:false,userAnswer:null},
+
+{id:94,lecture:"L4",category:"Cognitive Development",page:"p.88",
+ text:"In Piaget's Sensorimotor Stage, which substage involves infants exploring the world in a trial-and-error manner?",
+ options:["A) Substage 1: Reflexes","B) Substage 3: Secondary Circular Reactions","C) Substage 5: Tertiary Circular Reactions","D) Substage 6: Beginning of Representational Thought"],
+ correct:"C",
+ hint:"Trial-and-error = testing what happens, like throwing a ball down stairs.",
+ rationale:"Substage 5 (Tertiary Circular Reactions) is when the toddler begins exploring the world in a trial-and-error manner, such as throwing a ball down stairs to see what happens.",
+ starred:false,flagged:false,answered:false,skipped:false,userAnswer:null},
+
+{id:95,lecture:"L4",category:"Cognitive Development",page:"p.88",
+ text:"The Sensorimotor Stage ends with the appearance of:",
+ options:["A) Object permanence fully established","B) Symbolic or representational thought","C) Language comprehension","D) Fine motor skill completion"],
+ correct:"B",
+ hint:"The last substage involves SYMBOLS — like using fingers as a phone.",
+ rationale:"The Sensorimotor period ends with Substage 6 — the appearance of symbolic or representational thought (e.g., using fingers as a phone).",
+ starred:false,flagged:false,answered:false,skipped:false,userAnswer:null},
+
+{id:96,lecture:"L4",category:"Language Development",page:"p.93",
+ text:"Receptive language refers to:",
+ options:["A) The ability to produce spoken words","B) Understanding more language than one can express","C) Babbling and cooing in infants","D) Written language comprehension"],
+ correct:"B",
+ hint:"'Receptive' = receiving/understanding — more than you can speak.",
+ rationale:"At around 10 months, infants understand more than they can say — this is referred to as receptive language.",
+ starred:false,flagged:false,answered:false,skipped:false,userAnswer:null},
+
+{id:97,lecture:"L4",category:"Language Development",page:"p.93",
+ text:"Babbling (consonant-vowel repeated sequences like 'ma-ma-ma') typically begins at:",
+ options:["A) 3 months","B) 5 months","C) 7 months","D) 10 months"],
+ correct:"C",
+ hint:"Babbling starts around the second half of the first year.",
+ rationale:"Infants begin babbling at 7 months — intentional vocalizations that lack specific meaning but comprise consonant-vowel repeated sequences such as ma-ma-ma, da-da-da.",
+ starred:false,flagged:false,answered:false,skipped:false,userAnswer:null},
+
+{id:98,lecture:"L4",category:"Language Development",page:"p.93",
+ text:"Children begin using their first words at approximately:",
+ options:["A) 6–7 months","B) 10–11 months","C) 12–13 months","D) 18 months"],
+ correct:"C",
+ hint:"First words come around the first birthday.",
+ rationale:"Children begin using their first words at 12 or 13 months of age.",
+ starred:false,flagged:false,answered:false,skipped:false,userAnswer:null},
+
+{id:99,lecture:"L4",category:"Psychosocial Development",page:"p.99",
+ text:"Which type of temperament describes a child who quickly adapts to routine, remains calm, and is easy to soothe?",
+ options:["A) Difficult Child","B) Slow-to-Warm-Up Child","C) Reactive Child","D) Easy Child"],
+ correct:"D",
+ hint:"This is the most positive temperament — adapts easily and stays positive.",
+ rationale:"Easy Child temperament: quickly adapts to routine and new situations, remains calm, is easy to soothe, and usually in a positive mood.",
+ starred:false,flagged:false,answered:false,skipped:false,userAnswer:null},
+
+{id:100,lecture:"L4",category:"Psychosocial Development",page:"p.99",
+ text:"Temperament in infants is described as:",
+ options:["A) Learned behavioral patterns shaped by parenting style","B) Innate characteristics including mood, activity level, and emotional reactivity","C) Cognitive abilities assessed at birth","D) Social skills developed through peer interaction"],
+ correct:"B",
+ hint:"Temperament is INNATE — it's present from birth.",
+ rationale:"Temperament is the innate characteristics of the infant, including mood, activity level, and emotional reactivity, noticeable soon after birth.",
+ starred:false,flagged:false,answered:false,skipped:false,userAnswer:null}
+];
+
+// ===================================================
+// APP STATE
+// ===================================================
+let state = {
+  questions: [],           // active filtered/shuffled questions
+  currentIdx: 0,
+  scores: { correct: 0, wrong: 0, skipped: 0 },
+  settings: {
+    hints: true,
+    rationales: true,
+    shuffleQ: false,
+    shuffleA: false,
+    immediate: true,
+    comprehensive: false,
+    timerMode: 'no_timer',
+    theme: 'default',
+    size: 'normal',
+    celebStyle: 0
+  },
+  timer: { interval: null, seconds: 0, total: 0, perQ: 60 },
+  examStarted: false,
+  examFinished: false,
+  splitMode: false,
+  filterMode: 'all',
+  selectedLecture: 'all',
+  qCount: 100
+};
+
+// Celebration styles (20 options)
+const CELEBRATION_STYLES = [
+  { emoji: '🎉', msg: 'Correct! Fantastic!', color: '#5b6af8' },
+  { emoji: '🌟', msg: 'Star Answer!', color: '#f59e0b' },
+  { emoji: '🏆', msg: 'Champion!', color: '#10b981' },
+  { emoji: '🎊', msg: 'Brilliant!', color: '#8b5cf6' },
+  { emoji: '🔥', msg: 'On Fire!', color: '#ef4444' },
+  { emoji: '💎', msg: 'Diamond Answer!', color: '#06b6d4' },
+  { emoji: '🚀', msg: 'Launching!', color: '#6366f1' },
+  { emoji: '🦋', msg: 'Beautiful!', color: '#ec4899' },
+  { emoji: '⚡', msg: 'Lightning Fast!', color: '#eab308' },
+  { emoji: '🌈', msg: 'Colorful Mind!', color: '#14b8a6' },
+  { emoji: '🎯', msg: 'Bullseye!', color: '#f97316' },
+  { emoji: '👑', msg: 'Royal Answer!', color: '#a855f7' },
+  { emoji: '🌺', msg: 'Blooming Brain!', color: '#fb7185' },
+  { emoji: '🦅', msg: 'Eagle Eye!', color: '#0369a1' },
+  { emoji: '🌊', msg: 'Wave of Knowledge!', color: '#0284c7' },
+  { emoji: '🎸', msg: 'Rockstar!', color: '#dc2626' },
+  { emoji: '🍀', msg: 'Lucky Genius!', color: '#16a34a' },
+  { emoji: '🎭', msg: 'Outstanding!', color: '#7c3aed' },
+  { emoji: '🌙', msg: 'Moonshot!', color: '#1e40af' },
+  { emoji: '🦁', msg: 'Lion Heart!', color: '#d97706' }
+];
+
+const THEMES = [
+  { key: 'default', name: '💙 Classic', bg: '#f0f4ff', primary: '#5b6af8' },
+  { key: 'dark', name: '🌙 Dark', bg: '#0f172a', primary: '#818cf8' },
+  { key: 'nature', name: '🌿 Nature', bg: '#f0fdf4', primary: '#16a34a' },
+  { key: 'ocean', name: '🌊 Ocean', bg: '#e0f2fe', primary: '#0284c7' },
+  { key: 'sunset', name: '🌅 Sunset', bg: '#fff7ed', primary: '#ea580c' },
+  { key: 'galaxy', name: '🌌 Galaxy', bg: '#0d0d1a', primary: '#c084fc' }
+];
+
+// ===================================================
+// INIT
+// ===================================================
+function init() {
+  buildThemeGrid();
+  buildCelebStyleGrid();
+  populateCategoryFilter();
+  buildQNavGrid(ALL_QUESTIONS);
+  showLanding();
+}
+
+function buildThemeGrid() {
+  const grid = document.getElementById('themeGrid');
+  grid.innerHTML = THEMES.map(t =>
+    `<button class="theme-btn ${state.settings.theme === t.key ? 'active' : ''}"
+      style="background:${t.bg};color:${t.primary};border-color:${state.settings.theme===t.key?t.primary:'transparent'}"
+      onclick="applyTheme('${t.key}')">${t.name}</button>`
+  ).join('');
+}
+
+function buildCelebStyleGrid() {
+  const grid = document.getElementById('celebStyleGrid');
+  grid.innerHTML = CELEBRATION_STYLES.map((s, i) =>
+    `<button class="btn ${state.settings.celebStyle===i?'btn-primary':'btn-secondary'}"
+      onclick="setCelebStyle(${i})" style="font-size:1rem;padding:6px 10px"
+      title="${s.msg}">${s.emoji}</button>`
+  ).join('');
+}
+
+function populateCategoryFilter() {
+  const cats = [...new Set(ALL_QUESTIONS.map(q => q.category))].sort();
+  const sel = document.getElementById('categoryFilter');
+  cats.forEach(c => {
+    const opt = document.createElement('option');
+    opt.value = c; opt.textContent = c;
+    sel.appendChild(opt);
+  });
+}
+
+function buildQNavGrid(qs) {
+  const grid = document.getElementById('qNavGrid');
+  grid.innerHTML = qs.map((q, i) => {
+    let cls = 'q-nav-btn';
+    if (i === state.currentIdx) cls += ' current';
+    if (q.answered) cls += ' answered';
+    if (q.flagged) cls += ' flagged';
+    if (q.skipped) cls += ' skipped';
+    return `<button class="${cls}" onclick="jumpToQuestion(${i})" title="Q${q.id}: ${q.category}">${q.id}${q.flagged?'<span class=flag-dot></span>':''}</button>`;
+  }).join('');
+}
+
+// ===================================================
+// LANDING
+// ===================================================
+function showLanding() {
+  document.getElementById('landingScreen').style.display = 'flex';
+  document.getElementById('examScreen').style.display = 'none';
+  document.getElementById('resultsScreen').classList.remove('visible');
+  document.getElementById('endExamBtn').style.display = 'none';
+}
+
+function selectLectureLanding(el, lec) {
+  document.querySelectorAll('.lecture-card').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  state.selectedLecture = lec;
+}
+
+function startExam() {
+  const qCount = parseInt(document.getElementById('qCountSelect').value);
+  const mode = document.getElementById('modeSelect').value;
+  state.qCount = qCount;
+
+  if (mode === 'easy') {
+    state.settings.hints = true;
+    state.settings.rationales = true;
+    state.settings.immediate = true;
+    state.settings.comprehensive = false;
+  } else if (mode === 'comprehensive') {
+    state.settings.hints = true;
+    state.settings.rationales = true;
+    state.settings.immediate = true;
+    state.settings.comprehensive = true;
+  } else {
+    state.settings.hints = false;
+    state.settings.rationales = false;
+    state.settings.immediate = true;
+    state.settings.comprehensive = false;
+  }
+
+  // Filter by lecture
+  let pool = state.selectedLecture === 'all' ? [...ALL_QUESTIONS] :
+    ALL_QUESTIONS.filter(q => q.lecture === state.selectedLecture);
+
+  // Shuffle questions if enabled
+  if (state.settings.shuffleQ) pool = shuffle(pool);
+
+  // Slice to qCount
+  state.questions = pool.slice(0, qCount).map(q => ({...q, answered: false, skipped: false, flagged: false, userAnswer: null, starred: q.starred}));
+  state.currentIdx = 0;
+  state.scores = { correct: 0, wrong: 0, skipped: 0 };
+  state.examStarted = true;
+  state.examFinished = false;
+
+  document.getElementById('landingScreen').style.display = 'none';
+  document.getElementById('examScreen').style.display = 'flex';
+  document.getElementById('resultsScreen').classList.remove('visible');
+  document.getElementById('endExamBtn').style.display = 'flex';
+
+  syncToggles();
+  startTimer();
+  renderQuestion();
+  buildQNavGrid(state.questions);
+  updateProgress();
+}
+
+// ===================================================
+// TIMER
+// ===================================================
+function startTimer() {
+  clearInterval(state.timer.interval);
+  if (state.settings.timerMode === 'no_timer') {
+    document.getElementById('timerDisplay').textContent = '⏱ ∞';
+    return;
+  }
+  if (state.settings.timerMode === 'exam_total') {
+    state.timer.total = 90 * 60;
+    state.timer.seconds = state.timer.total;
+    state.timer.interval = setInterval(tickTotalTimer, 1000);
+  } else {
+    state.timer.seconds = state.timer.perQ;
+    state.timer.interval = setInterval(tickQTimer, 1000);
+  }
+  updateTimerDisplay();
+}
+
+function tickTotalTimer() {
+  state.timer.seconds--;
+  if (state.timer.seconds <= 0) { clearInterval(state.timer.interval); endExam(); return; }
+  updateTimerDisplay();
+  if (state.timer.seconds <= 300) document.getElementById('timerDisplay').classList.add('warning');
+}
+
+function tickQTimer() {
+  state.timer.seconds--;
+  if (state.timer.seconds <= 0) { clearInterval(state.timer.interval); autoSkip(); return; }
+  updateTimerDisplay();
+  if (state.timer.seconds <= 10) document.getElementById('timerDisplay').classList.add('warning');
+  else document.getElementById('timerDisplay').classList.remove('warning');
+}
+
+function updateTimerDisplay() {
+  const s = state.timer.seconds;
+  const m = Math.floor(s / 60), sec = s % 60;
+  document.getElementById('timerDisplay').textContent = `⏱ ${String(m).padStart(2,'0')}:${String(sec).padStart(2,'0')}`;
+}
+
+function autoSkip() {
+  if (!state.questions[state.currentIdx].answered) {
+    state.questions[state.currentIdx].skipped = true;
+    state.scores.skipped++;
+    updateProgress();
+    buildQNavGrid(state.questions);
+  }
+  nextQuestion();
+}
+
+function resetQTimer() {
+  if (state.settings.timerMode === 'per_question') {
+    clearInterval(state.timer.interval);
+    state.timer.seconds = state.timer.perQ;
+    document.getElementById('timerDisplay').classList.remove('warning');
+    state.timer.interval = setInterval(tickQTimer, 1000);
+    updateTimerDisplay();
+  }
+}
+
+function setTimerMode(val) {
+  state.settings.timerMode = val;
+  if (state.examStarted && !state.examFinished) startTimer();
+}
+
+// ===================================================
+// RENDER QUESTION
+// ===================================================
+function renderQuestion() {
+  const q = state.questions[state.currentIdx];
+  if (!q) return;
+
+  document.getElementById('qBadge').textContent = `Q ${state.currentIdx + 1}/${state.questions.length}`;
+  document.getElementById('qCategory').textContent = q.category;
+  document.getElementById('qLecture').textContent = `📚 ${q.lecture}`;
+  document.getElementById('qText').innerHTML = `<span class="q-number-label">Q${q.id}.</span>${q.text}`;
+
+  // Star
+  const starBtn = document.getElementById('starBtn');
+  starBtn.className = `star-priority ${q.starred ? 'starred' : 'unstarred'}`;
+  starBtn.textContent = q.starred ? '★' : '☆';
+
+  // Flag
+  const flagBtn = document.getElementById('flagBtnQ');
+  flagBtn.classList.toggle('flagged', q.flagged);
+  flagBtn.textContent = q.flagged ? '🚩 Flagged' : '🚩 Flag';
+
+  // Options
+  let options = q.options;
+  if (state.settings.shuffleA && !q.answered) options = shuffle([...options]);
+
+  const list = document.getElementById('optionsList');
+  list.innerHTML = options.map((opt, i) => {
+    const letter = opt.charAt(0);
+    let cls = 'option-item';
+    let icon = '';
+    if (q.answered || q.skipped) {
+      cls += ' disabled';
+      if (letter === q.correct) { cls += ' correct'; icon = '<span class="option-icon">✅</span>'; }
+      else if (q.userAnswer === letter) { cls += ' wrong'; icon = '<span class="option-icon">❌</span>'; }
+    }
+    return `<div class="${cls}" onclick="selectAnswer('${letter}')">
+      <div class="option-letter">${letter}</div>
+      <div class="option-text">${opt.substring(3)}</div>
+      ${icon}
+    </div>`;
+  }).join('');
+
+  // Hint
+  const hintBox = document.getElementById('hintBox');
+  const hintBtnCtrl = document.getElementById('hintBtnCtrl');
+  document.getElementById('hintText').textContent = q.hint;
+  hintBox.classList.remove('visible');
+  hintBtnCtrl.style.display = state.settings.hints && !q.answered ? 'flex' : 'none';
+
+  // Rationale
+  const rationaleBox = document.getElementById('rationaleBox');
+  const rationaleText = document.getElementById('rationaleText');
+  const pageRef = document.getElementById('pageRefSpan');
+  rationaleText.textContent = q.rationale;
+  pageRef.textContent = `📖 ${q.page}`;
+
+  if ((q.answered || q.skipped) && state.settings.rationales) {
+    rationaleBox.classList.add('visible');
+  } else {
+    rationaleBox.classList.remove('visible');
+  }
+
+  // Next btn
+  const nextBtn = document.getElementById('nextBtn');
+  nextBtn.style.display = (q.answered || q.skipped) ? 'flex' : 'none';
+
+  // Update nav
+  buildQNavGrid(state.questions);
+  updateProgress();
+  updateSplitPanel(q);
+
+  // Reset per-question timer
+  if (!q.answered && !q.skipped) resetQTimer();
+}
+
+// ===================================================
+// ANSWER SELECTION
+// ===================================================
+function selectAnswer(letter) {
+  const q = state.questions[state.currentIdx];
+  if (q.answered || q.skipped) return;
+
+  q.userAnswer = letter;
+  q.answered = true;
+
+  if (letter === q.correct) {
+    q.wasCorrect = true;
+    state.scores.correct++;
+    if (state.settings.immediate) celebrate();
+  } else {
+    q.wasCorrect = false;
+    state.scores.wrong++;
+  }
+
+  if (state.settings.timerMode === 'per_question') clearInterval(state.timer.interval);
+
+  renderQuestion();
+  updateProgress();
+}
+
+// ===================================================
+// NAVIGATION
+// ===================================================
+function nextQuestion() {
+  if (state.currentIdx < state.questions.length - 1) {
+    state.currentIdx++;
+    renderQuestion();
+  } else {
+    openPanel('endExamOverlay');
+  }
+}
+
+function prevQuestion() {
+  if (state.currentIdx > 0) {
+    state.currentIdx--;
+    renderQuestion();
+  }
+}
+
+function jumpToQuestion(idx) {
+  state.currentIdx = idx;
+  renderQuestion();
+}
+
+function skipQuestion() {
+  const q = state.questions[state.currentIdx];
+  if (!q.answered) {
+    q.skipped = true;
+    state.scores.skipped++;
+    updateProgress();
+    buildQNavGrid(state.questions);
+  }
+  nextQuestion();
+}
+
+// ===================================================
+// HINTS / FLAGS / STARS
+// ===================================================
+function showHint() {
+  document.getElementById('hintBox').classList.toggle('visible');
+}
+
+function toggleFlag() {
+  const q = state.questions[state.currentIdx];
+  q.flagged = !q.flagged;
+  // Also sync to original
+  const orig = ALL_QUESTIONS.find(o => o.id === q.id);
+  if (orig) orig.flagged = q.flagged;
+  document.getElementById('flagBtnQ').classList.toggle('flagged', q.flagged);
+  document.getElementById('flagBtnQ').textContent = q.flagged ? '🚩 Flagged' : '🚩 Flag';
+  buildQNavGrid(state.questions);
+}
+
+function toggleStar() {
+  const q = state.questions[state.currentIdx];
+  q.starred = !q.starred;
+  const orig = ALL_QUESTIONS.find(o => o.id === q.id);
+  if (orig) orig.starred = q.starred;
+  const starBtn = document.getElementById('starBtn');
+  starBtn.className = `star-priority ${q.starred ? 'starred' : 'unstarred'}`;
+  starBtn.textContent = q.starred ? '★' : '☆';
+}
+
+// ===================================================
+// CELEBRATE
+// ===================================================
+function celebrate() {
+  const style = CELEBRATION_STYLES[state.settings.celebStyle];
+  const overlay = document.getElementById('celebOverlay');
+  const text = document.getElementById('celebText');
+  const container = document.getElementById('confettiContainer');
+
+  overlay.classList.remove('hidden');
+  text.innerHTML = `<span style="display:block;font-size:4rem">${style.emoji}</span><span style="color:${style.color}">${style.msg}</span>`;
+
+  // Confetti
+  container.innerHTML = '';
+  const colors = ['#5b6af8','#f59e0b','#10b981','#ef4444','#06b6d4','#8b5cf6','#fb923c'];
+  for (let i = 0; i < 60; i++) {
+    const piece = document.createElement('div');
+    piece.className = 'confetti-piece';
+    piece.style.cssText = `
+      left: ${Math.random()*100}%;
+      top: -10px;
+      width: ${Math.random()*12+4}px;
+      height: ${Math.random()*12+4}px;
+      background: ${colors[Math.floor(Math.random()*colors.length)]};
+      border-radius: ${Math.random()>0.5?'50%':'2px'};
+      animation-duration: ${Math.random()*2+1.5}s;
+      animation-delay: ${Math.random()*0.5}s;
+    `;
+    container.appendChild(piece);
+  }
+
+  setTimeout(() => overlay.classList.add('hidden'), 2000);
+}
+
+// ===================================================
+// END EXAM
+// ===================================================
+function openEndExamPanel() {
+  const answered = state.questions.filter(q => q.answered).length;
+  const unanswered = state.questions.filter(q => !q.answered && !q.skipped).length;
+  const skipped = state.questions.filter(q => q.skipped).length;
+  document.getElementById('endExamStats').innerHTML = `
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+      <div style="padding:8px 16px;background:var(--surface2);border-radius:10px;border:1px solid var(--border)">
+        <div style="font-weight:800;color:var(--success)">${answered}</div><div style="font-size:0.75rem;color:var(--text2)">Answered</div>
+      </div>
+      <div style="padding:8px 16px;background:var(--surface2);border-radius:10px;border:1px solid var(--border)">
+        <div style="font-weight:800;color:var(--warning)">${unanswered}</div><div style="font-size:0.75rem;color:var(--text2)">Unanswered</div>
+      </div>
+      <div style="padding:8px 16px;background:var(--surface2);border-radius:10px;border:1px solid var(--border)">
+        <div style="font-weight:800;color:var(--text2)">${skipped}</div><div style="font-size:0.75rem;color:var(--text2)">Skipped</div>
+      </div>
+    </div>`;
+  openPanel('endExamOverlay');
+}
+
+function endExam() {
+  clearInterval(state.timer.interval);
+  state.examFinished = true;
+  closePanel('endExamOverlay');
+  showResults();
+}
+
+// ===================================================
+// RESULTS
+// ===================================================
+function showResults() {
+  document.getElementById('examScreen').style.display = 'none';
+  const resultsScreen = document.getElementById('resultsScreen');
+  resultsScreen.classList.add('visible');
+  document.getElementById('endExamBtn').style.display = 'none';
+
+  const total = state.questions.length;
+  const correct = state.scores.correct;
+  const wrong = state.scores.wrong;
+  const skipped = state.questions.filter(q => q.skipped).length;
+  const unanswered = state.questions.filter(q => !q.answered && !q.skipped).length;
+  const pct = Math.round((correct / total) * 100);
+
+  document.getElementById('scorePct').textContent = pct + '%';
+
+  // Grade celebration
+  let emoji, msg;
+  if (pct >= 90) { emoji = '🏆🌟'; msg = 'Outstanding! Excellent performance!'; }
+  else if (pct >= 80) { emoji = '🎉👏'; msg = 'Great work! Well done!'; }
+  else if (pct >= 70) { emoji = '😊✅'; msg = 'Good job! Keep studying!'; }
+  else if (pct >= 60) { emoji = '📚💪'; msg = 'Passing! Review your weak areas.'; }
+  else { emoji = '🔄📖'; msg = 'Keep practicing! You can do it!'; }
+
+  document.getElementById('resultCelebEmoji').textContent = emoji;
+  document.getElementById('resultCelebMsg').textContent = msg;
+
+  const grid = document.getElementById('resultsGrid');
+  grid.innerHTML = [
+    {val: total, lbl: 'Total', color: 'var(--primary)'},
+    {val: correct, lbl: '✅ Correct', color: 'var(--success)'},
+    {val: wrong, lbl: '❌ Wrong', color: 'var(--danger)'},
+    {val: skipped, lbl: '⏭ Skipped', color: 'var(--text2)'},
+    {val: unanswered, lbl: '⬜ Unanswered', color: 'var(--warning)'},
+    {val: pct + '%', lbl: '📊 Score', color: 'var(--primary)'},
+  ].map(s => `<div class="result-stat">
+    <div class="val" style="color:${s.color}">${s.val}</div>
+    <div class="lbl">${s.lbl}</div>
+  </div>`).join('');
+}
+
+function showReview() {
+  const section = document.getElementById('reviewSection');
+  section.style.display = section.style.display === 'none' ? 'block' : 'none';
+  const list = document.getElementById('reviewList');
+  list.innerHTML = state.questions.map((q, i) => {
+    let cls = 'review-item';
+    let status = '';
+    if (q.answered) {
+      if (q.wasCorrect) { cls += ' correct-q'; status = '✅ Correct'; }
+      else { cls += ' wrong-q'; status = `❌ Wrong (You: ${q.userAnswer}, Correct: ${q.correct})`; }
+    } else if (q.skipped) { cls += ' unanswered-q'; status = '⏭ Skipped'; }
+    else { cls += ' unanswered-q'; status = '⬜ Unanswered'; }
+    return `<div class="${cls}" onclick="jumpToReview(${i})">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
+        <div><strong>Q${q.id}:</strong> ${q.text.substring(0,80)}${q.text.length>80?'...':''}</div>
+        <span style="white-space:nowrap;font-size:0.8rem;font-weight:700">${status}</span>
+      </div>
+      <div style="margin-top:6px;font-size:0.78rem;color:var(--text2)">${q.category} | ${q.lecture} | ${q.page}</div>
+      <div style="margin-top:6px;font-size:0.82rem;padding:8px;background:var(--surface);border-radius:8px;border:1px solid var(--border)">
+        <strong>Rationale:</strong> ${q.rationale}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function jumpToReview(idx) {
+  state.currentIdx = idx;
+  document.getElementById('resultsScreen').classList.remove('visible');
+  document.getElementById('examScreen').style.display = 'flex';
+  document.getElementById('endExamBtn').style.display = 'flex';
+  state.examFinished = false;
+  renderQuestion();
+}
+
+function restartExam() {
+  document.getElementById('reviewSection').style.display = 'none';
+  startExam();
+}
+
+function goToLanding() {
+  document.getElementById('resultsScreen').classList.remove('visible');
+  showLanding();
+}
+
+// ===================================================
+// PROGRESS UPDATE
+// ===================================================
+function updateProgress() {
+  const total = state.questions.length;
+  const answered = state.questions.filter(q => q.answered).length;
+  const pct = total > 0 ? (answered / total) * 100 : 0;
+
+  document.getElementById('statCurrent').textContent = state.currentIdx + 1;
+  document.getElementById('statTotal').textContent = total;
+  document.getElementById('statCorrect').textContent = state.scores.correct;
+  document.getElementById('statWrong').textContent = state.scores.wrong;
+  document.getElementById('statSkipped').textContent = state.questions.filter(q=>q.skipped).length;
+  document.getElementById('progressBar').style.width = pct + '%';
+}
+
+// ===================================================
+// QUICK REVIEW
+// ===================================================
+function openPanel(id) {
+  if (id === 'quickReviewOverlay') buildQuickReview();
+  if (id === 'endExamOverlay' && state.examStarted && !state.examFinished) openEndExamPanel();
+  else document.getElementById(id).classList.remove('hidden');
+}
+
+function buildQuickReview() {
+  const qs = state.examStarted ? state.questions : ALL_QUESTIONS.slice(0,20);
+  const content = document.getElementById('quickReviewContent');
+  content.innerHTML = `<table class="qr-table">
+    <thead><tr><th>#</th><th>Question</th><th>Category</th><th>Lecture</th><th>Status</th></tr></thead>
+    <tbody>${qs.map((q,i) => {
+      let status = '<span class="qr-badge-skip">⬜</span>';
+      if (q.answered) status = q.wasCorrect ? '<span class="qr-badge-correct">✅</span>' : '<span class="qr-badge-wrong">❌</span>';
+      else if (q.skipped) status = '<span class="qr-badge-skip">⏭</span>';
+      return `<tr onclick="closePanel('quickReviewOverlay');if(state.examStarted)jumpToQuestion(${i})" style="cursor:pointer">
+        <td><strong>${q.id}</strong>${q.starred?'⭐':''}</td>
+        <td style="max-width:280px">${q.text.substring(0,60)}...</td>
+        <td><span style="font-size:0.75rem">${q.category}</span></td>
+        <td>${q.lecture}</td>
+        <td>${status}</td>
+      </tr>`;
+    }).join('')}</tbody>
+  </table>`;
+  document.getElementById('quickReviewOverlay').classList.remove('hidden');
+}
+
+function closePanel(id) {
+  document.getElementById(id).classList.add('hidden');
+}
+
+// ===================================================
+// FILTER FUNCTIONS
+// ===================================================
+function filterByLecture(val) {
+  state.filterMode = val === 'all' ? 'all' : 'lecture:' + val;
+  if (!state.examStarted) return;
+  applyFilter();
+}
+
+function filterByCategory(val) {
+  if (val === 'all') { state.filterMode = 'all'; }
+  else { state.filterMode = 'category:' + val; }
+  if (!state.examStarted) return;
+  applyFilter();
+}
+
+function filterStarred() {
+  state.filterMode = 'starred';
+  applyFilter();
+}
+function filterFlagged() {
+  state.filterMode = 'flagged';
+  applyFilter();
+}
+function filterWrong() {
+  state.filterMode = 'wrong';
+  applyFilter();
+}
+function filterUnanswered() {
+  state.filterMode = 'unanswered';
+  applyFilter();
+}
+function resetFilter() {
+  state.filterMode = 'all';
+  applyFilter();
+}
+
+function applyFilter() {
+  let filtered = state.questions;
+  if (state.filterMode === 'starred') filtered = state.questions.filter(q => q.starred);
+  else if (state.filterMode === 'flagged') filtered = state.questions.filter(q => q.flagged);
+  else if (state.filterMode === 'wrong') filtered = state.questions.filter(q => q.answered && !q.wasCorrect);
+  else if (state.filterMode === 'unanswered') filtered = state.questions.filter(q => !q.answered && !q.skipped);
+  else if (state.filterMode.startsWith('lecture:')) {
+    const lec = state.filterMode.split(':')[1];
+    filtered = state.questions.filter(q => q.lecture === lec);
+  } else if (state.filterMode.startsWith('category:')) {
+    const cat = state.filterMode.split(':')[1];
+    filtered = state.questions.filter(q => q.category === cat);
+  }
+  buildQNavGrid(filtered.length > 0 ? filtered : state.questions);
+}
+
+// ===================================================
+// SETTINGS
+// ===================================================
+function applyTheme(key) {
+  state.settings.theme = key;
+  document.body.setAttribute('data-theme', key);
+  buildThemeGrid();
+}
+
+function setSize(size) {
+  state.settings.size = size;
+  document.body.setAttribute('data-size', size);
+}
+
+function toggleSetting(key) {
+  state.settings[key] = !state.settings[key];
+  syncToggles();
+  if (state.examStarted) renderQuestion();
+}
+
+function syncToggles() {
+  const map = {
+    hints: 'toggleHints',
+    rationales: 'toggleRationales',
+    shuffleQ: 'toggleShuffleQ',
+    shuffleA: 'toggleShuffleA',
+    immediate: 'toggleImmediate',
+    comprehensive: 'toggleComprehensive'
+  };
+  Object.entries(map).forEach(([key, id]) => {
+    const el = document.getElementById(id);
+    if (el) el.classList.toggle('on', state.settings[key]);
+  });
+}
+
+function setCelebStyle(i) {
+  state.settings.celebStyle = i;
+  buildCelebStyleGrid();
+}
+
+// ===================================================
+// SPLIT MODE
+// ===================================================
+function toggleSplitMode() {
+  state.splitMode = !state.splitMode;
+  document.getElementById('appLayout').classList.toggle('split-mode', state.splitMode);
+  document.getElementById('splitBtn').textContent = state.splitMode ? '⊞' : '⊟';
+  if (state.splitMode && state.examStarted) updateSplitPanel(state.questions[state.currentIdx]);
+}
+
+function updateSplitPanel(q) {
+  if (!state.splitMode || !q) return;
+  const lectureNotes = {
+    'L1': `<strong>📚 L1 — Introduction to Human Growth & Development</strong><br><br>
+<strong>Key Principles of Lifespan Perspective:</strong><br>
+1. <em>Lifelong</em> — No single age is most crucial<br>
+2. <em>Multidirectional</em> — Gains AND losses<br>
+3. <em>Multidimensional</em> — Physical, Cognitive, Psychosocial<br>
+4. <em>Multidisciplinary</em> — Multiple fields<br>
+5. <em>Plasticity</em> — Ability to change (malleable)<br>
+6. <em>Multicontextual</em> — Age-graded, history-graded, non-normative<br><br>
+<strong>Ages of Development:</strong><br>
+• Prenatal, Infancy/Toddler, Early Childhood (2-6)<br>
+• Middle/Late Childhood (6-puberty), Adolescence<br>
+• Emerging Adulthood, Early (20s-30s), Middle (40s-60s), Late (65+)`,
+    'L2': `<strong>🧠 L2 — Developmental Theories</strong><br><br>
+<strong>Historical:</strong> Preformationism → Locke (environment) → Rousseau (biology/maturation) → Gesell (maturation/genes) → Freud (early experiences)<br><br>
+<strong>Contemporary:</strong><br>
+• <em>Erikson</em>: Psychosocial crises at each stage<br>
+• <em>Skinner</em>: Behaviorism — stimulus/response/reinforcement<br>
+• <em>Bandura</em>: Social learning — observation, reciprocal determinism<br>
+• <em>Piaget</em>: 4 cognitive stages — Sensorimotor → Preoperational → Concrete → Formal<br>
+• <em>Vygotsky</em>: ZPD — culture + guidance<br>
+• <em>Bronfenbrenner</em>: Microsystem → Mesosystem → Exosystem → Macrosystem → Chronosystem`,
+    'L3': `<strong>🤰 L3 — Prenatal Development & Birth</strong><br><br>
+<strong>Prenatal Stages:</strong><br>
+• <em>Germinal</em> (0-14 days): Zygote → Blastocyst → Implantation<br>
+• <em>Embryonic</em> (wk 3-8): Major structures form. High vulnerability.<br>
+• <em>Fetal</em> (wk 9-birth): Organ development, viability ~24 wks<br><br>
+<strong>Teratogens:</strong> Alcohol (FAS), tobacco, drugs, pollutants, infections<br><br>
+<strong>Birth Assessment:</strong><br>
+• Apgar (1 & 5 min): HR, Respiration, Tone, Reflex, Color<br>
+• NBAS: Motor, muscle tone, stress response<br><br>
+<strong>Problems:</strong> Anoxia, Low birth weight (<2500g), Preterm (<37wk)`,
+    'L4': `<strong>👶 L4/5 — Infancy & Toddlerhood</strong><br><br>
+<strong>Physical:</strong><br>
+• Birth weight: ~3.4kg. Doubles @4mo, Triples @1yr, Quadruples @2yr<br>
+• Brain: 250g → 750g (1yr). Prefrontal cortex last to mature<br>
+• Sleep: 16.5h/day → 10h by age 2<br><br>
+<strong>Motor:</strong> Head → Sit → Crawl → Walk. Cephalocaudal + Proximodistal<br><br>
+<strong>Senses:</strong> Vision weakest (8-10 in range). Hearing keen at birth. Prefers mother's voice<br><br>
+<strong>Cognitive (Piaget Sensorimotor):</strong> 6 substages. Schema, Assimilation, Accommodation<br><br>
+<strong>Language:</strong> Coo → Babble (7mo) → First words (12-13mo)<br><br>
+<strong>Temperament:</strong> Easy, Difficult, Slow-to-Warm-Up`
+  };
+
+  document.getElementById('splitContent').innerHTML = `
+    <div style="margin-bottom:16px">
+      <strong style="color:var(--primary)">📍 Current: Q${q.id} — ${q.category}</strong><br>
+      <span style="font-size:0.8rem;color:var(--text2)">Lecture: ${q.lecture} | Page: ${q.page}</span>
+    </div>
+    <div style="line-height:1.8;font-size:0.88rem">
+      ${lectureNotes[q.lecture] || 'No notes available.'}
+    </div>`;
+}
+
+// ===================================================
+// SIDEBAR
+// ===================================================
+function toggleSidebar() {
+  const sidebar = document.getElementById('sidebar');
+  sidebar.classList.toggle('collapsed');
+}
+
+// ===================================================
+// UTILS
+// ===================================================
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+// ===================================================
+// START
+// ===================================================
+window.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
